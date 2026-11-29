@@ -95,12 +95,7 @@ export class Auth {
     return this.http.post<void>(
       `${this.apiUrl}/logout`,
       {},
-      {
-        withCredentials: true,
-        headers: {
-          'X-CSRF-Token': this.csrfToken
-        }
-      }
+      { withCredentials: true }
     ).pipe(
       tap(() => {
         // Clear Angular authentication state after successful logout.

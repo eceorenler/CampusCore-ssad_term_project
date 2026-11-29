@@ -18,6 +18,22 @@ Stack: Python 3.11+ · FastAPI · PostgreSQL 16 · SQLAlchemy 2 · Alembic · Ar
 
 ## Run locally
 
+### Frontend CORS Configuration
+
+The CampusCore Angular frontend runs at `http://localhost:4200`
+by default.
+
+Set the following value in `backend/.env`:
+
+```env
+CORS_ORIGINS=["http://localhost:4200"]
+```
+
+The same default is provided in `.env.example`.
+
+If the frontend runs on another port, update `CORS_ORIGINS`
+to match its origin and restart the backend server.
+
 Requirements: Python 3.11+, Docker (or a local PostgreSQL 16).
 
 ```bash

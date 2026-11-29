@@ -1,7 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
-
 import { Auth } from './core/services/auth';
 
 @Component({
@@ -20,15 +19,12 @@ export class App implements OnInit {
     this.auth.getCurrentUser().subscribe({
 
       next: () => {
-        // The Auth service automatically restores the CSRF token.
-        console.log('Existing session restored.');
+        // The Auth service restores session information.
       },
 
       error: (error: HttpErrorResponse) => {
-        if (error.status === 401) {
-          // This is normal when the user has not logged in.
-          console.log('No active login session.');
-        } else {
+        if (error.status !== 401) {
+          // Report unexpected authentication errors.
           console.error('Session check failed:', error.status);
         }
       }
