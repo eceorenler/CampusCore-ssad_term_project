@@ -1,6 +1,13 @@
 <header class="navbar">
-    <a routerLink="/resources" class="logo">
-        CampusCore
+
+    <a routerLink="/resources" class="logo" aria-label="CampusCore Home">
+
+        <!-- Light Mode -->
+        <img src="/campuscore-logo-horizontal-light-approved.png" alt="" class="navbar-brand-img light-logo" />
+
+        <!-- Dark Mode -->
+        <img src="/campuscore-logo-horizontal-dark.png" alt="" class="navbar-brand-img dark-logo" />
+
     </a>
 
     <nav class="nav-links" aria-label="Main navigation">
@@ -9,6 +16,27 @@
             ariaCurrentWhenActive="page">
             Resources
         </a>
+
+        <a routerLink="/my-reservations" routerLinkActive="active" ariaCurrentWhenActive="page">
+            My Reservations
+        </a>
+
+        @if (isStaff) {
+        <a routerLink="/staff/check-in" routerLinkActive="active" ariaCurrentWhenActive="page">
+            QR Verification
+        </a>
+        }
+
+        <!-- Shared CampusCore Theme Switch -->
+        <app-theme-toggle></app-theme-toggle>
+
+        <!-- Logged-in user information -->
+        @if (currentUser(); as user) {
+        <div class="user-info">
+            <span class="user-name">{{ user.full_name }}</span>
+            <span class="user-role">{{ roleLabel }}</span>
+        </div>
+        }
 
         <button type="button" class="logout-button" (click)="logout()" [disabled]="isLoggingOut">
             {{ isLoggingOut ? 'Logging Out...' : 'Logout' }}

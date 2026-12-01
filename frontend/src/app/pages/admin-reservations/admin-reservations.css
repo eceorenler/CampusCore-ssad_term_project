@@ -1,0 +1,509 @@
+/* Admin Reservation Records */
+.admin-page {
+    min-height: 100vh;
+    background-color: #F5F7FB;
+    font-family: Inter, Arial, sans-serif;
+}
+
+.admin-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: #1E3A5F;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.page-heading {
+    margin-bottom: 32px;
+}
+
+.page-heading h1 {
+    margin: 0;
+    color: #1E293B;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.page-heading p {
+    margin-top: 12px;
+    color: #64748B;
+    font-size: 16px;
+}
+
+/* Resource, status and date filters */
+.filters-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.resource-filter-section,
+.status-filter-section,
+.date-filter-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.filters-row .search-label {
+    display: block;
+    margin: 0;
+    color: #394e53;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.filters-row .status-select,
+.filters-row .date-filter-input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid #d5d9df;
+    border-radius: 7px;
+    background-color: #fff;
+    color: #394e53;
+    font: inherit;
+    font-size: 14px;
+}
+
+.filters-row .status-select {
+    cursor: pointer;
+}
+
+.filters-row .status-select:focus-visible,
+.filters-row .date-filter-input:focus-visible {
+    outline: 2px solid #394e53;
+    outline-offset: 2px;
+}
+
+/* Reservation table */
+.records-section {
+    overflow-x: auto;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+}
+
+.records-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.records-table th {
+    padding: 20px;
+    background-color: #F8FAFC;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.records-table td {
+    padding: 20px;
+    color: #334155;
+    font-size: 14px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.records-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.records-table tbody tr:hover {
+    background-color: #F8FAFC;
+}
+
+/* Reservation statuses */
+.status-badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-badge.confirmed {
+    background-color: #DCFCE7;
+    color: #166534;
+}
+
+.status-badge.checked-in {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.status-badge.cancelled {
+    background-color: #FEE2E2;
+    color: #991B1B;
+}
+
+.status-badge.no-show {
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+
+.empty-message {
+    padding: 48px 24px !important;
+    text-align: center;
+    color: #64748B !important;
+    font-size: 15px !important;
+    line-height: 1.6;
+}
+
+/* Loading and error states */
+.loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-height: 220px;
+    padding: 32px;
+    color: #64748B;
+    font-size: 15px;
+}
+
+.loading-spinner {
+    width: 36px;
+    height: 36px;
+    border: 4px solid #E2E8F0;
+    border-top-color: #1E3A5F;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loading-spinner {
+        animation: none;
+    }
+}
+
+.error-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    padding: 48px 24px;
+    text-align: center;
+}
+
+.error-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 16px;
+    background-color: #FEE2E2;
+    color: #B91C1C;
+    border-radius: 50%;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.error-state h2 {
+    margin: 0 0 12px;
+    color: #1E293B;
+    font-size: 20px;
+}
+
+.error-state p {
+    margin: 0 0 24px;
+    color: #64748B;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.error-back-link {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: #1E3A5F;
+    color: #FFFFFF;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.error-back-link:hover {
+    background-color: #294F7D;
+}
+
+/* Compact numbered pagination */
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 24px;
+    padding: 12px 0;
+}
+
+.pagination-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: #394e53;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.pagination-button:hover:not(:disabled):not(.active) {
+    background: #f3f0e6;
+}
+
+.pagination-button.active {
+    background: #efedf0;
+    border-color: #4e4b46;
+    font-weight: 700;
+}
+
+.pagination-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.pagination-button.active:disabled {
+    opacity: 1;
+}
+
+.pagination-ellipsis {
+    padding: 0 5px;
+    color: #777;
+}
+
+.pagination-button:focus-visible {
+    outline: 2px solid #394e53;
+    outline-offset: 2px;
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+    .page-heading h1 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 800px) {
+    .filters-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-content {
+        padding: 24px 16px;
+    }
+
+    .page-heading h1 {
+        font-size: 28px;
+    }
+
+    .records-table th,
+    .records-table td {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 500px) {
+    .filters-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   CampusCore Reservation Records Theme
+   ========================================= */
+
+/* Main page */
+.admin-page {
+    background-color: var(--cc-bg);
+    color: var(--cc-text);
+}
+
+.back-link {
+    color: var(--cc-heading);
+}
+
+.page-heading h1 {
+    color: var(--cc-text);
+}
+
+.page-heading p {
+    color: var(--cc-text-secondary);
+}
+
+/* Filters */
+.filters-row .search-label {
+    color: var(--cc-text);
+}
+
+.filters-row .status-select,
+.filters-row .date-filter-input {
+    background-color: var(--cc-input);
+    color: var(--cc-text);
+    border-color: var(--cc-input-border);
+}
+
+.filters-row .status-select:focus-visible,
+.filters-row .date-filter-input:focus-visible {
+    outline-color: var(--cc-heading);
+}
+
+/* Calendar icons */
+.filters-row input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: var(--cc-picker-icon-filter, none);
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+/* Reservation table */
+.records-section {
+    background-color: var(--cc-surface);
+    border-color: var(--cc-border);
+}
+
+.records-table th {
+    background-color: var(--cc-input);
+    color: var(--cc-text-secondary);
+    border-bottom-color: var(--cc-border);
+}
+
+.records-table td {
+    color: var(--cc-text);
+    border-bottom-color: var(--cc-border);
+}
+
+.records-table tbody tr:hover {
+    background-color: var(--cc-input);
+}
+
+/* Empty state */
+.records-table .empty-message {
+    color: var(--cc-text-secondary) !important;
+}
+
+/* Loading */
+.loading-state {
+    color: var(--cc-text-secondary);
+}
+
+.loading-spinner {
+    border-color: var(--cc-border);
+    border-top-color: var(--cc-heading);
+}
+
+/* Error state */
+.error-state h2 {
+    color: var(--cc-text);
+}
+
+.error-state p {
+    color: var(--cc-text-secondary);
+}
+
+.error-icon {
+    background-color: var(--cc-error-bg);
+    color: var(--cc-error-text);
+}
+
+.error-back-link {
+    background-color: var(--cc-brand);
+    color: #FFFFFF;
+}
+
+.error-back-link:hover {
+    background-color: var(--cc-brand-hover);
+}
+
+/* Pagination */
+.pagination-button {
+    color: var(--cc-text-secondary);
+}
+
+.pagination-button:hover:not(:disabled):not(.active) {
+    background-color: var(--cc-input);
+}
+
+.pagination-button.active {
+    background-color: var(--cc-input);
+    border-color: var(--cc-input-border);
+    color: var(--cc-text);
+}
+
+.pagination-ellipsis {
+    color: var(--cc-text-secondary);
+}
+
+.pagination-button:focus-visible {
+    outline-color: var(--cc-heading);
+}
+
+/* Keyboard accessibility */
+.back-link:focus-visible,
+.error-back-link:focus-visible {
+    outline: 2px solid var(--cc-heading);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   Admin Reservations - Footer Layout
+   ========================================= */
+
+.admin-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.admin-content {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.admin-page>app-footer {
+    flex-shrink: 0;
+}

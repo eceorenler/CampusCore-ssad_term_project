@@ -1,0 +1,474 @@
+/* Main page and footer layout */
+.admin-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--cc-bg);
+    color: var(--cc-text);
+    font-family: Inter, Arial, sans-serif;
+}
+
+.admin-content {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 1200px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 40px 24px;
+    box-sizing: border-box;
+}
+
+/* Back navigation */
+.back-link {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: var(--cc-heading);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* Page heading */
+.page-heading {
+    margin-bottom: 32px;
+}
+
+.page-heading h1 {
+    margin: 0;
+    color: var(--cc-text);
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.page-heading p {
+    margin-top: 12px;
+    color: var(--cc-text-secondary);
+    font-size: 16px;
+}
+
+/* Search and role filters */
+.user-filters {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    background-color: var(--cc-surface);
+    border: 1px solid var(--cc-border);
+    border-radius: 12px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.search-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.filter-group label {
+    color: var(--cc-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.filter-group input,
+.filter-group select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    background-color: var(--cc-input);
+    border: 1px solid var(--cc-input-border);
+    border-radius: 8px;
+    color: var(--cc-text);
+    font: inherit;
+    font-size: 14px;
+}
+
+.filter-group input::placeholder {
+    color: var(--cc-placeholder);
+}
+
+.filter-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Buttons */
+.primary-button,
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.primary-button {
+    background-color: var(--cc-brand);
+    color: #FFFFFF;
+    border: 1px solid var(--cc-brand);
+}
+
+.primary-button:hover:not(:disabled) {
+    background-color: var(--cc-brand-hover);
+}
+
+.secondary-button {
+    background-color: var(--cc-surface);
+    color: var(--cc-heading);
+    border: 1px solid var(--cc-input-border);
+}
+
+.secondary-button:hover:not(:disabled) {
+    background-color: var(--cc-input);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* User table */
+.users-section {
+    background-color: var(--cc-surface);
+    border: 1px solid var(--cc-border);
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+.users-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.users-table th {
+    padding: 20px;
+    background-color: var(--cc-input);
+    color: var(--cc-text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--cc-border);
+}
+
+.users-table td {
+    padding: 20px;
+    color: var(--cc-text);
+    font-size: 14px;
+    border-bottom: 1px solid var(--cc-border);
+    overflow-wrap: anywhere;
+}
+
+.users-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.users-table tbody tr:hover {
+    background-color: var(--cc-input);
+}
+
+.user-name-cell {
+    font-weight: 600;
+}
+
+.current-user-label {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 3px 7px;
+    border: 1px solid var(--cc-border);
+    border-radius: 5px;
+    color: var(--cc-text-secondary);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* Role and status labels */
+.role-badge,
+.status-badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.role-badge.student {
+    background-color: #DBEAFE;
+    color: #1E40AF;
+}
+
+.role-badge.staff {
+    background-color: #CCFBF1;
+    color: #115E59;
+}
+
+.role-badge.admin {
+    background-color: #F3E8FF;
+    color: #6B21A8;
+}
+
+.status-badge.active {
+    background-color: #DCFCE7;
+    color: #166534;
+}
+
+.status-badge.inactive {
+    background-color: #F1F5F9;
+    color: #475569;
+}
+
+.change-role-button {
+    min-height: 36px;
+    padding: 8px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* Pagination */
+.pagination-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.user-count {
+    color: var(--cc-text-secondary);
+    font-size: 14px;
+    margin-top: 2px;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--cc-text-secondary);
+    font-size: 14px;
+}
+
+/* Loading and empty states */
+.loading-state,
+.error-state {
+    padding: 48px 24px;
+    text-align: center;
+    color: var(--cc-text-secondary);
+}
+
+.loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.loading-spinner {
+    width: 36px;
+    height: 36px;
+    border: 4px solid var(--cc-border);
+    border-top-color: var(--cc-heading);
+    border-radius: 50%;
+    animation: user-loading 0.8s linear infinite;
+}
+
+@keyframes user-loading {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px !important;
+}
+
+.error-state h2 {
+    color: var(--cc-text);
+}
+
+/* API feedback */
+.success-feedback,
+.error-feedback {
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    border: 1px solid;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.success-feedback {
+    background-color: #ECFDF5;
+    border-color: #A7F3D0;
+    color: #065F46;
+}
+
+.error-feedback {
+    background-color: var(--cc-error-bg);
+    border-color: var(--cc-error-border);
+    color: var(--cc-error-text);
+}
+
+/* Role change dialog */
+.role-dialog {
+    width: calc(100% - 32px);
+    max-width: 480px;
+    max-height: calc(100dvh - 48px);
+    padding: 36px;
+    box-sizing: border-box;
+    background-color: var(--cc-surface);
+    color: var(--cc-text);
+    border: 1px solid var(--cc-border);
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+    overflow-y: auto;
+}
+
+.role-dialog::backdrop {
+    background-color: rgba(15, 23, 42, 0.55);
+}
+
+.role-dialog h2 {
+    margin: 0 30px 20px 0;
+    font-size: 24px;
+}
+
+.role-dialog p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: var(--cc-text-secondary);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.selected-user-name {
+    margin-bottom: 4px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.selected-user-email {
+    margin-top: 0;
+    color: var(--cc-text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.modal-warning {
+    margin: 24px 0;
+    padding: 14px 16px;
+    background-color: #FEF3C7;
+    color: #92400E;
+    border-radius: 8px;
+}
+
+.modal-warning strong {
+    display: block;
+    margin-top: 8px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* Dark Mode feedback */
+:host-context([data-theme="dark"]) .success-feedback {
+    background-color: #102D25;
+    border-color: #28634F;
+    color: #A7F3D0;
+}
+
+:host-context([data-theme="dark"]) .modal-warning {
+    background-color: #443214;
+    color: #FDE68A;
+}
+
+/* Keyboard accessibility */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+.back-link:focus-visible {
+    outline: 2px solid var(--cc-heading);
+    outline-offset: 3px;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+
+    .admin-content {
+        padding: 24px 16px;
+    }
+
+    .page-heading h1 {
+        font-size: 27px;
+    }
+
+    .user-filters {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+    }
+
+    .search-group {
+        min-width: 0;
+    }
+
+    .filter-actions {
+        flex-wrap: wrap;
+    }
+
+    .filter-actions button {
+        flex: 1;
+    }
+
+    .role-dialog {
+        padding: 28px 22px;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+
+    .modal-actions button {
+        width: 100%;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+    }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .loading-spinner {
+        animation: none;
+    }
+}

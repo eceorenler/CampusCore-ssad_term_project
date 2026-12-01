@@ -1,0 +1,63 @@
+<div class="confirmation-page">
+
+    <!-- Shared Student Navigation -->
+    <app-student-navbar></app-student-navbar>
+
+    <main class="confirmation-content">
+
+        <section class="confirmation-card">
+
+            @if (reservationConfirmed) {
+
+            <!-- Only shown after a successful API response -->
+            <div class="success-icon" aria-hidden="true">
+                ✓
+            </div>
+
+            <h1>Reservation Confirmed!</h1>
+
+            <p class="confirmation-description">
+                Your campus resource reservation was successful.
+            </p>
+
+            <div class="confirmation-details">
+                <h2>Reservation Details</h2>
+
+                <p>Reservation ID: #{{ reservationId }}</p>
+                <p>Resource: {{ resourceName }}</p>
+                <p>Date: {{ reservationDate }}</p>
+                <p>Time: {{ reservationTime }}</p>
+                <p>Status: Confirmed</p>
+            </div>
+
+            } @else {
+
+            <!-- Default state until backend integration -->
+            <h1>Reservation Confirmation</h1>
+
+            <p class="confirmation-description">
+                No confirmed reservation is available to display.
+            </p>
+
+            <p class="integration-note">
+                This page will display your booking details
+                after the reservation service confirms a successful booking.
+            </p>
+
+            }
+
+            <a routerLink="/my-reservations" class="primary-button">
+                View My Reservations
+            </a>
+
+            <a routerLink="/resources" class="secondary-link">
+                Back to Resources
+            </a>
+
+        </section>
+
+    </main>
+
+    <app-footer></app-footer>
+
+</div>

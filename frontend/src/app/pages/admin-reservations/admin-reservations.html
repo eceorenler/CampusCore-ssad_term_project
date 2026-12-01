@@ -1,0 +1,221 @@
+<div class="admin-page">
+
+    <!-- Shared Admin Navigation -->
+    <app-admin-navbar></app-admin-navbar>
+
+    <main class="admin-content">
+
+        <!-- Back navigation -->
+        <a routerLink="/admin" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+        <!-- Page heading -->
+        <section class="page-heading">
+            <h1>Reservation Records</h1>
+            <p>View and monitor campus reservations.</p>
+        </section>
+
+        <!-- Resource and status filters -->
+        <div class="filters-row">
+
+            <!-- Resource filter -->
+            <div class="resource-filter-section">
+                <label for="reservation-resource" class="search-label">
+                    Filter by Resource
+                </label>
+
+                <select id="reservation-resource" class="status-select" [(ngModel)]="selectedResourceId"
+                    (ngModelChange)="onResourceChange()">
+
+                    <option value="">All Resources</option>
+
+                    @for (resource of resources; track resource.id) {
+                    <option [value]="resource.id">
+                        {{ resource.name }}
+                    </option>
+                    }
+
+                </select>
+            </div>
+
+            <!-- Reservation status filter -->
+            <div class="status-filter-section">
+
+                <label for="reservation-status" class="search-label">
+                    Filter by Status
+                </label>
+
+                <select id="reservation-status" class="status-select" [(ngModel)]="selectedStatus"
+                    (ngModelChange)="onStatusChange()">
+
+                    <option value="ALL">All Reservations</option>
+                    <option value="CONFIRMED">Confirmed</option>
+                    <option value="CHECKED_IN">Checked In</option>
+                    <option value="CANCELLED">Cancelled</option>
+                    <option value="NO_SHOW">No Show</option>
+
+                </select>
+
+            </div>
+
+            <!-- Start date filter -->
+            <div class="date-filter-section">
+                <label for="reservation-start-date" class="search-label">
+                    From Date
+                </label>
+
+                <input id="reservation-start-date" type="date" class="date-filter-input" [(ngModel)]="selectedStartDate"
+                    [max]="selectedEndDate || null" (ngModelChange)="onDateChange()">
+            </div>
+
+            <!-- End date filter -->
+            <div class="date-filter-section">
+                <label for="reservation-end-date" class="search-label">
+                    To Date
+                </label>
+
+                <input id="reservation-end-date" type="date" class="date-filter-input" [(ngModel)]="selectedEndDate"
+                    [min]="selectedStartDate || null" (ngModelChange)="onDateChange()">
+            </div>
+
+        </div>
+        <!-- Reservation table -->
+        <section class="records-section">
+
+            @if (isLoading) {
+
+            <div class="loading-state" role="status" aria-live="polite">
+                <div class="loading-spinner" aria-hidden="true"></div>
+                <p>Loading reservations...</p>
+            </div>
+
+            } @else if (errorMessage) {
+
+            <div class="error-state" role="alert">
+
+                <div class="error-icon" aria-hidden="true">
+                    !
+                </div>
+
+                <h2>Unable to Load Reservations</h2>
+
+                <p>{{ errorMessage }}</p>
+
+                <a routerLink="/admin" class="error-back-link">
+                    Back to Dashboard
+                </a>
+
+            </div>
+
+            } @else {
+
+            <table class="records-table">
+                <thead>
+                    <tr>
+                        <th>Reservation ID</th>
+                        <th>Resource</th>
+                        <th>Location</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @for (reservation of filteredReservations; track reservation.id) {
+
+                    <tr>
+                        <td>
+                            #{{ reservation.id.toString().padStart(3, '0') }}
+                        </td>
+
+                        <td>{{ reservation.resourceName }}</td>
+
+                        <td>{{ reservation.location }}</td>
+
+                        <td>{{ reservation.date }}</td>
+
+                        <td>
+                            {{ reservation.startTime }} –
+                            {{ reservation.endTime }}
+                        </td>
+
+                        <td>
+                            <span class="status-badge" [class.confirmed]="reservation.status === 'CONFIRMED'"
+                                [class.checked-in]="reservation.status === 'CHECKED_IN'"
+                                [class.cancelled]="reservation.status === 'CANCELLED'"
+                                [class.no-show]="reservation.status === 'NO_SHOW'">
+                                @switch (reservation.status) {
+                                @case ('CONFIRMED') {
+                                Confirmed
+                                }
+                                @case ('CHECKED_IN') {
+                                Checked In
+                                }
+                                @case ('CANCELLED') {
+                                Cancelled
+                                }
+                                @case ('NO_SHOW') {
+                                No Show
+                                }
+                                }
+                            </span>
+                        </td>
+                    </tr>
+
+                    } @empty {
+                    <tr>
+                        <td colspan="6" class="empty-message">
+                            @if (selectedStatus !== 'ALL') {
+                            No reservations found with the selected status.
+                            } @else {
+                            No reservation records available.
+                            }
+                        </td>
+                    </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+            <!-- Pagination controls -->
+            @if (totalPages > 1) {
+            <nav class="pagination-controls" aria-label="Reservation pages">
+
+                <button type="button" class="pagination-button" aria-label="Previous page" (click)="previousPage()"
+                    [disabled]="isLoading || currentPage <= 1">
+                    &#8249;
+                </button>
+
+                @for (page of visiblePages; track page; let i = $index) {
+
+                @if (i > 0 && page - visiblePages[i - 1] > 1) {
+                <span class="pagination-ellipsis">...</span>
+                }
+
+                <button type="button" class="pagination-button" [class.active]="currentPage === page"
+                    [attr.aria-label]="'Page ' + page" [attr.aria-current]="currentPage === page ? 'page' : null"
+                    [disabled]="isLoading" (click)="goToPage(page)">
+                    {{ page }}
+                </button>
+
+                }
+
+                <button type="button" class="pagination-button" aria-label="Next page" (click)="nextPage()"
+                    [disabled]="isLoading || currentPage >= totalPages">
+                    &#8250;
+                </button>
+
+            </nav>
+            }
+            }
+        </section>
+
+    </main>
+
+    <app-footer></app-footer>
+
+</div>

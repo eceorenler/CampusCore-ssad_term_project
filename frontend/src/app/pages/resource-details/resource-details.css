@@ -284,9 +284,204 @@
     transform: none;
 }
 
-/* Navigation items not available in Phase 1 */
+/* Disabled navigation items */
 .nav-disabled {
     color: #94A3B8;
     cursor: not-allowed;
     opacity: 0.75;
+}
+
+/* =========================================
+   CampusCore Resource Details Theme
+   ========================================= */
+
+/* Page background */
+.details-page {
+    background-color: var(--cc-bg);
+    color: var(--cc-text);
+}
+
+/* Navigation */
+.back-link {
+    color: var(--cc-heading);
+}
+
+/* Main resource card */
+.details-card {
+    background-color: var(--cc-surface);
+    border-color: var(--cc-border);
+}
+
+.resource-image {
+    background-color: var(--cc-input);
+}
+
+/* Resource information */
+.details-card h1,
+.reservation-section h2 {
+    color: var(--cc-text);
+}
+
+.resource-meta,
+.resource-hours,
+.resource-description,
+.reservation-section>p {
+    color: var(--cc-text-secondary);
+}
+
+.resource-hours strong {
+    color: var(--cc-text);
+}
+
+.details-card hr {
+    border-top-color: var(--cc-border);
+}
+
+/* Reservation form */
+.form-group label {
+    color: var(--cc-text);
+}
+
+.form-group input {
+    background-color: var(--cc-input);
+    color: var(--cc-text);
+    border-color: var(--cc-input-border);
+}
+
+.form-group input:focus {
+    outline-color: var(--cc-brand-hover);
+}
+
+/* Validation errors */
+.field-error {
+    color: var(--cc-error-text);
+}
+
+.form-group input.ng-invalid.ng-touched {
+    border-color: var(--cc-error-text);
+}
+
+.form-group input.ng-invalid.ng-touched:focus {
+    outline-color: var(--cc-error-text);
+}
+
+.date-time-error {
+    background-color: var(--cc-error-bg);
+    border-color: var(--cc-error-border);
+    color: var(--cc-error-text);
+}
+
+/* Reservation button */
+.reserve-button {
+    background-color: var(--cc-brand);
+    color: #FFFFFF;
+}
+
+.reserve-button:hover:not(:disabled) {
+    background-color: var(--cc-brand-hover);
+}
+
+/* Reservation confirmation */
+.reservation-message {
+    background-color: var(--cc-input);
+    border-color: var(--cc-border);
+    color: var(--cc-text);
+}
+
+/* Loading state */
+.details-loading-state {
+    background-color: var(--cc-surface);
+    border-color: var(--cc-border);
+    color: var(--cc-text-secondary);
+}
+
+.details-spinner {
+    border-color: var(--cc-border);
+    border-top-color: var(--cc-heading);
+}
+
+/* Keyboard accessibility */
+.back-link:focus-visible,
+.reserve-button:focus-visible {
+    outline: 2px solid var(--cc-heading);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   Resource Details - Footer Layout
+   ========================================= */
+
+.details-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.details-content {
+    width: 100%;
+    box-sizing: border-box;
+    flex: 1 0 auto;
+}
+
+/* Availability check button */
+.check-availability-button {
+    grid-column: 1 / -1;
+    min-height: 48px;
+    padding: 12px 16px;
+
+    background-color: transparent;
+    color: var(--cc-heading);
+    border: 1px solid var(--cc-heading);
+    border-radius: 8px;
+
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.check-availability-button:hover:not(:disabled) {
+    background-color: var(--cc-input);
+}
+
+.check-availability-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.check-availability-button:focus-visible {
+    outline: 2px solid var(--cc-heading);
+    outline-offset: 3px;
+}
+
+/* Availability feedback */
+.availability-feedback {
+    grid-column: 1 / -1;
+    padding: 14px 16px;
+    border: 1px solid;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Available time */
+.availability-success {
+    background-color: #ECFDF5;
+    border-color: #A7F3D0;
+    color: #065F46;
+}
+
+/* Unavailable time or API error */
+.availability-error {
+    background-color: var(--cc-error-bg);
+    border-color: var(--cc-error-border);
+    color: var(--cc-error-text);
+}
+
+/* Dark Mode availability success */
+:host-context([data-theme="dark"]) .availability-success {
+    background-color: #102D25;
+    border-color: #28634F;
+    color: #A7F3D0;
 }

@@ -77,3 +77,244 @@
         gap: 12px;
     }
 }
+
+/* =========================================
+   CampusCore Student / Staff Navbar Theme
+   ========================================= */
+
+.navbar {
+    background-color: var(--cc-surface);
+    border-bottom-color: var(--cc-border);
+}
+
+.logo {
+    color: var(--cc-heading);
+}
+
+.nav-links a {
+    color: var(--cc-text-secondary);
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+    color: var(--cc-heading);
+}
+
+.nav-disabled {
+    color: var(--cc-placeholder);
+}
+
+.logout-button {
+    color: var(--cc-heading);
+    border-color: var(--cc-input-border);
+}
+
+.logout-button:hover:not(:disabled) {
+    background-color: var(--cc-input);
+}
+
+.logout-error {
+    color: var(--cc-error-text);
+    background-color: var(--cc-error-bg);
+}
+
+/* Theme toggle */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 12px;
+
+    background-color: var(--cc-input);
+    color: var(--cc-text);
+    border: 1px solid var(--cc-input-border);
+    border-radius: 8px;
+
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    border-color: var(--cc-heading);
+}
+
+.theme-toggle:focus-visible,
+.logout-button:focus-visible,
+.nav-links a:focus-visible,
+.logo:focus-visible {
+    outline: 2px solid var(--cc-heading);
+    outline-offset: 3px;
+}
+
+/* Theme toggle SVG icons */
+.theme-toggle svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    fill: currentColor;
+}
+
+/* CampusCore navbar branding */
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar-logo-img {
+    display: block;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   CampusCore Navbar Logo
+   ========================================= */
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.navbar-brand-img {
+    display: block;
+    width: 190px;
+    max-width: 100%;
+    height: auto;
+    max-height: 48px;
+    object-fit: contain;
+}
+
+/* Light Mode */
+.logo .light-logo {
+    display: block;
+}
+
+.logo .dark-logo {
+    display: none;
+}
+
+/* Dark Mode */
+:host-context([data-theme="dark"]) .logo .light-logo {
+    display: none;
+}
+
+:host-context([data-theme="dark"]) .logo .dark-logo {
+    display: block;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .navbar-brand-img {
+        width: 165px;
+    }
+}
+
+/* =========================================
+   CampusCore Custom Theme Switch
+   ========================================= */
+
+.campus-theme-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 78px;
+    height: 40px;
+    padding: 4px;
+
+    border: none;
+    border-radius: 999px;
+    background-color: #1F3B60;
+
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.25s ease;
+}
+
+.switch-track-icon {
+    position: absolute;
+    left: 12px;
+
+    color: #FFFFFF;
+    font-size: 24px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.switch-thumb {
+    position: absolute;
+    right: 4px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    color: #202B40;
+
+    font-size: 25px;
+    line-height: 1;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+    pointer-events: none;
+}
+
+.campus-theme-switch:hover {
+    background-color: #294C78;
+}
+
+.campus-theme-switch:focus-visible {
+    outline: 2px solid var(--cc-heading);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .campus-theme-switch {
+        transition: none;
+    }
+}
+
+/* Logged-in user information */
+.user-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+
+    padding-left: 16px;
+    border-left: 1px solid var(--cc-border);
+    max-width: 200px;
+}
+
+.user-name {
+    color: var(--cc-heading);
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.user-role {
+    color: var(--cc-text-secondary);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* User information on smaller screens */
+@media (max-width: 600px) {
+    .user-info {
+        padding-left: 12px;
+        max-width: 160px;
+    }
+}

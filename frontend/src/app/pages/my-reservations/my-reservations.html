@@ -1,0 +1,181 @@
+<div class="reservations-page">
+
+    <!-- Shared Student Navigation -->
+    <app-student-navbar></app-student-navbar>
+
+    <main class="reservations-content">
+
+        <!-- Page heading -->
+        <section class="page-heading">
+            <h1>My Reservations</h1>
+            <p>View and manage your campus reservations.</p>
+        </section>
+
+        <!-- Cancellation feedback -->
+        @if (cancellationMessage && !showCancelModal) { <div class="cancellation-feedback" role="status">
+            <p>{{ cancellationMessage }}</p>
+
+            <button type="button" class="feedback-close" aria-label="Dismiss cancellation message"
+                (click)="cancellationMessage = ''">
+                &times;
+            </button>
+        </div>
+        }
+
+        <!-- Reservation status filters -->
+        <section class="filters" aria-label="Reservation filters">
+
+            @for (filter of ['All', 'Upcoming', 'Completed', 'Cancelled']; track filter) {
+
+            <button type="button" class="filter-button" [class.active]="selectedFilter === filter"
+                [attr.aria-pressed]="selectedFilter === filter" (click)="selectFilter(filter)">
+                {{ filter }}
+            </button>
+
+            }
+
+        </section>
+
+        <!-- Temporary sample reservation -->
+
+
+        <section class="reservation-list">
+
+            @if (isLoading) {
+            <div class="reservations-loading-state" role="status" aria-live="polite">
+                <div class="reservations-spinner" aria-hidden="true"></div>
+                <p>Loading your reservations...</p>
+            </div>
+
+            } @else if (errorMessage) {
+            <div class="reservations-error-state" role="alert">
+                <h2>Unable to Load Reservations</h2>
+                <p>{{ errorMessage }}</p>
+            </div>
+
+            } @else {
+
+            @for (reservation of filteredReservations; track reservation.id) {
+
+            <article class="reservation-card">
+
+                <div class="reservation-info">
+
+                    <span class="status-badge" [class.confirmed]="reservation.status === 'CONFIRMED'"
+                        [class.completed]="reservation.status === 'CHECKED_IN'"
+                        [class.cancelled]="reservation.status === 'CANCELLED'"
+                        [class.no-show]="reservation.status === 'NO_SHOW'">
+                        {{ reservation.status === 'CHECKED_IN'
+                        ? 'Checked In'
+                        : reservation.status === 'NO_SHOW'
+                        ? 'No Show'
+                        : reservation.status === 'CONFIRMED'
+                        ? 'Confirmed'
+                        : 'Cancelled' }}
+                    </span>
+
+                    <h2>{{ reservation.resourceName }}</h2>
+
+                    <p>Location: {{ reservation.location }}</p>
+                    <p>Date: {{ reservation.date }}</p>
+                    <p>
+                        Time: {{ reservation.startTime }} – {{ reservation.endTime }}
+                    </p>
+
+                </div>
+
+                <div class="reservation-actions">
+
+                    <!-- QR code is available for confirmed reservations. -->
+                    @if (reservation.status === 'CONFIRMED') {
+
+                    <a class="primary-button" [routerLink]="['/my-reservations', reservation.id, 'qr']">
+                        View QR Code
+                    </a>
+
+                    }
+
+                    <!-- Cancellation is only available before the start time. -->
+                    @if (canCancelReservation(reservation)) {
+
+                    <button type="button" class="secondary-button" (click)="openCancelModal(reservation)">
+                        Cancel Reservation
+                    </button>
+
+                    }
+
+                </div>
+
+            </article>
+
+            } @empty {
+
+            <div class="empty-state">
+                <p>No reservations found in this category.</p>
+            </div>
+
+            }
+            }
+        </section>
+
+    </main>
+
+    <!-- Cancellation confirmation modal -->
+    @if (showCancelModal && reservationToCancel) {
+
+    <div class="modal-overlay">
+
+        <div #cancelDialog class="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title"
+            aria-describedby="cancel-modal-description" tabindex="-1">
+
+            <button type="button" class="modal-close" aria-label="Close cancellation dialog"
+                (click)="closeCancelModal()">
+                &times;
+            </button>
+
+            <h2 id="cancel-modal-title">
+                Cancel Reservation?
+            </h2>
+
+            <p id="cancel-modal-description">
+                Are you sure you want to cancel your reservation for
+                <strong>{{ reservationToCancel.resourceName }}</strong>?
+            </p>
+
+            <p class="modal-details">
+                {{ reservationToCancel.date }} ·
+                {{ reservationToCancel.startTime }} –
+                {{ reservationToCancel.endTime }}
+            </p>
+
+            @if (cancellationMessage) {
+
+            <p class="modal-error" role="alert">
+                {{ cancellationMessage }}
+            </p>
+
+            }
+
+            <div class="modal-actions">
+
+                <button type="button" class="keep-button" (click)="closeCancelModal()">
+                    Keep Reservation
+                </button>
+
+                <button type="button" class="confirm-cancel-button" [disabled]="isCancelling"
+                    (click)="confirmCancellation()">
+                    {{ isCancelling ? 'Cancelling...' : 'Yes, Cancel Reservation' }}
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    }
+
+    <!-- Shared CampusCore Footer -->
+    <app-footer></app-footer>
+
+</div>

@@ -189,55 +189,6 @@
     }
 }
 
-/* Resource search section */
-.resource-search-section {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: 24px 0;
-}
-
-.resource-search-label {
-    color: #334155;
-    font-size: 15px;
-    font-weight: 600;
-}
-
-.resource-search-input {
-    width: 100%;
-    height: 48px;
-    padding: 0 16px;
-    background-color: #FFFFFF;
-    border: 1px solid #CBD5E1;
-    border-radius: 8px;
-    color: #1E293B;
-    font-family: inherit;
-    font-size: 14px;
-    box-sizing: border-box;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.resource-search-input::placeholder {
-    color: #94A3B8;
-}
-
-.resource-search-input:hover {
-    border-color: #94A3B8;
-}
-
-.resource-search-input:focus {
-    outline: 2px solid #1E3A5F;
-    outline-offset: 2px;
-    border-color: #1E3A5F;
-}
-
-/* Responsive search */
-@media (max-width: 600px) {
-    .resource-search-section {
-        margin: 20px 0;
-    }
-}
-
 /* Resource Dashboard empty state */
 .resources-empty-state {
     grid-column: 1 / -1;
@@ -355,7 +306,7 @@
     line-height: 1.6;
 }
 
-/* Navigation items not available in Phase 1 */
+/* Disabled navigation items */
 .nav-disabled {
     color: #94A3B8;
     cursor: not-allowed;
@@ -385,4 +336,177 @@
     color: #b42318;
     padding: 12px 24px;
     margin: 0;
+}
+
+/* =========================================
+   CampusCore Student Resource Dashboard Theme
+   ========================================= */
+
+/* Main page */
+.dashboard-page {
+    background-color: var(--cc-bg);
+    color: var(--cc-text);
+}
+
+/* Page heading */
+.page-heading h1 {
+    color: var(--cc-text);
+}
+
+.page-heading p {
+    color: var(--cc-text-secondary);
+}
+
+/* Category filters */
+.filter-button {
+    background-color: var(--cc-surface);
+    border-color: var(--cc-input-border);
+    color: var(--cc-heading);
+}
+
+.filter-button.active {
+    background-color: var(--cc-brand);
+    border-color: var(--cc-brand);
+    color: #FFFFFF;
+}
+
+.filter-button:hover:not(.active) {
+    background-color: var(--cc-input);
+}
+
+.filter-button:focus-visible,
+.details-button:focus-visible {
+    outline: 2px solid var(--cc-heading);
+    outline-offset: 3px;
+}
+
+/* Resource cards */
+.resource-card {
+    background-color: var(--cc-surface);
+    border-color: var(--cc-border);
+}
+
+.resource-image {
+    background-color: var(--cc-input);
+}
+
+.resource-info h3 {
+    color: var(--cc-text);
+}
+
+.resource-info p {
+    color: var(--cc-text-secondary);
+}
+
+.details-button {
+    background-color: var(--cc-brand);
+    color: #FFFFFF;
+}
+
+.details-button:hover {
+    background-color: var(--cc-brand-hover);
+}
+
+/* Empty, loading and error states */
+.resources-empty-state,
+.resources-loading-state,
+.resources-error-state {
+    background-color: var(--cc-surface);
+    border-color: var(--cc-border);
+}
+
+.resources-empty-state h2,
+.resources-error-state h2 {
+    color: var(--cc-text);
+}
+
+.resources-empty-state p,
+.resources-error-state p,
+.resources-loading-state,
+.empty-icon {
+    color: var(--cc-text-secondary);
+}
+
+/* Loading spinner */
+.resources-spinner {
+    border-color: var(--cc-border);
+    border-top-color: var(--cc-heading);
+}
+
+/* Error icon */
+.resources-error-icon {
+    background-color: var(--cc-error-bg);
+    color: var(--cc-error-text);
+}
+
+/* =========================================
+   Resource Dashboard - Stable Layout
+   ========================================= */
+
+.dashboard-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.dashboard-content {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.dashboard-page>app-footer {
+    flex-shrink: 0;
+}
+
+/* =========================================
+   Resource Dashboard Pagination
+   ========================================= */
+
+.resource-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 36px;
+}
+
+.pagination-button {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 10px 14px;
+
+    background-color: var(--cc-surface);
+    color: var(--cc-text);
+    border: 1px solid var(--cc-border);
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.pagination-button:hover:not(:disabled):not(.active) {
+    background-color: var(--cc-input);
+}
+
+.pagination-button.active {
+    background-color: var(--cc-brand);
+    color: #FFFFFF;
+    border-color: var(--cc-brand);
+}
+
+.pagination-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pagination-button:focus-visible {
+    outline: 2px solid var(--cc-heading);
+    outline-offset: 3px;
 }

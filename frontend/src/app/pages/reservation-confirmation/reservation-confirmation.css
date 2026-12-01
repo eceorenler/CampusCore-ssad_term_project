@@ -1,0 +1,260 @@
+/* Main page */
+.confirmation-page {
+    min-height: 100vh;
+    background-color: #F5F7FB;
+    font-family: Inter, Arial, sans-serif;
+}
+
+/* Navigation bar */
+.navbar {
+    height: 80px;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 80px;
+    box-sizing: border-box;
+}
+
+.logo {
+    color: #1E3A5F;
+    font-size: 26px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.nav-links a,
+.nav-links span {
+    color: #64748B;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+/* Main content */
+.confirmation-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 24px;
+}
+
+/* Confirmation card */
+.confirmation-card {
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 45px 40px;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.confirmation-card h1 {
+    margin: 0 0 16px;
+    color: #1E293B;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.confirmation-description {
+    color: #64748B;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+/* Success icon */
+.success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 24px;
+    background-color: #DCFCE7;
+    border-radius: 50%;
+    color: #16A34A;
+    font-size: 42px;
+    font-weight: 700;
+}
+
+/* Reservation details */
+.confirmation-details {
+    padding: 24px;
+    margin-bottom: 28px;
+    background-color: #F8FAFC;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.confirmation-details h2 {
+    margin: 0 0 18px;
+    color: #1E293B;
+    font-size: 20px;
+}
+
+.confirmation-details p {
+    margin: 12px 0;
+    color: #475569;
+    font-size: 15px;
+}
+
+/* Backend integration note */
+.integration-note {
+    margin: 0 0 28px;
+    color: #64748B;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Navigation buttons */
+.primary-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 20px;
+    background-color: #1E3A5F;
+    color: #FFFFFF;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.primary-button:hover {
+    background-color: #294F7D;
+}
+
+.secondary-link {
+    display: inline-block;
+    margin-top: 22px;
+    color: #1E3A5F;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.secondary-link:hover {
+    text-decoration: underline;
+}
+
+/* Responsive layout */
+@media (max-width: 700px) {
+    .navbar {
+        height: auto;
+        padding: 20px;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .nav-links {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .confirmation-content {
+        padding: 30px 16px;
+    }
+
+    .confirmation-card {
+        padding: 32px 22px;
+    }
+
+    .confirmation-card h1 {
+        font-size: 25px;
+    }
+}
+
+/* =========================================
+   CampusCore Reservation Confirmation Theme
+   ========================================= */
+
+/* Main page */
+.confirmation-page {
+    background-color: var(--cc-bg);
+    color: var(--cc-text);
+}
+
+/* Confirmation card */
+.confirmation-card {
+    background-color: var(--cc-surface);
+    border-color: var(--cc-border);
+}
+
+.confirmation-card h1 {
+    color: var(--cc-text);
+}
+
+/* Descriptions */
+.confirmation-description,
+.integration-note {
+    color: var(--cc-text-secondary);
+}
+
+/* Reservation information */
+.confirmation-details {
+    background-color: var(--cc-input);
+}
+
+.confirmation-details h2 {
+    color: var(--cc-text);
+}
+
+.confirmation-details p {
+    color: var(--cc-text-secondary);
+}
+
+/* Primary navigation button */
+.primary-button {
+    background-color: var(--cc-brand);
+    color: #FFFFFF;
+}
+
+.primary-button:hover {
+    background-color: var(--cc-brand-hover);
+}
+
+/* Secondary navigation link */
+.secondary-link {
+    color: var(--cc-heading);
+}
+
+/* Keyboard accessibility */
+.primary-button:focus-visible,
+.secondary-link:focus-visible {
+    outline: 2px solid var(--cc-heading);
+    outline-offset: 3px;
+}
+
+/* Dark Mode success icon */
+:host-context([data-theme="dark"]) .success-icon {
+    background-color: #263D35;
+    color: #A7D3B7;
+}
+
+/* =========================================
+   Reservation Confirmation - Footer Layout
+   ========================================= */
+
+.confirmation-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.confirmation-content {
+    width: 100%;
+    box-sizing: border-box;
+    flex: 1 0 auto;
+}

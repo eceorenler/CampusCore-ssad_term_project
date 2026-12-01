@@ -1,0 +1,267 @@
+<div class="admin-page">
+
+    <!-- Shared Admin Navigation -->
+    <app-admin-navbar></app-admin-navbar>
+
+    <main class="admin-content">
+
+        <a routerLink="/admin/resources" class="back-link">
+            ← Back to Resource Management
+        </a>
+
+        <section class="form-card">
+
+            <h1>
+                {{ isEditMode ? 'Edit Resource' : 'Add New Resource' }}
+            </h1>
+
+            <p class="form-description">
+                {{ isEditMode
+                ? 'Update the details of this campus resource.'
+                : 'Enter the details of the campus resource.' }}
+            </p>
+
+            <form class="resource-form" [formGroup]="resourceForm" (ngSubmit)="onSave()">
+
+                <!-- Resource Name -->
+                <div class="form-group">
+
+                    <label for="resource-name">Resource Name</label>
+
+                    <input id="resource-name" type="text" placeholder="e.g. Study Room C" formControlName="name"
+                        [attr.aria-invalid]="resourceForm.controls.name.invalid && resourceForm.controls.name.touched"
+                        [attr.aria-describedby]="resourceForm.controls.name.invalid && resourceForm.controls.name.touched ? 'resource-name-error' : null"
+                        required />
+
+                    <div class="field-feedback">
+
+                        <div class="field-feedback-error">
+                            @if (resourceForm.controls.name.invalid &&
+                            resourceForm.controls.name.touched) {
+
+                            <p id="resource-name-error" class="field-error">
+                                @if (resourceForm.controls.name.hasError('required')) {
+                                Resource name is required.
+                                } @else if (resourceForm.controls.name.hasError('maxlength')) {
+                                Resource name cannot exceed 100 characters.
+                                }
+                            </p>
+
+                            }
+                        </div>
+
+                        <p class="character-counter"
+                            [class.counter-error]="resourceForm.controls.name.value.length > 100">
+                            {{ resourceForm.controls.name.value.length }} / 100 characters
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- Resource Type and Capacity -->
+                <div class="resource-type-capacity-row">
+
+                    <!-- Resource Type -->
+                    <div class="form-group resource-type-column">
+
+                        <label for="resource-type">Resource Type</label>
+
+                        <select id="resource-type" formControlName="type"
+                            [attr.aria-invalid]="resourceForm.controls.type.invalid && resourceForm.controls.type.touched"
+                            [attr.aria-describedby]="resourceForm.controls.type.invalid && resourceForm.controls.type.touched ? 'resource-type-error' : null"
+                            required>
+
+                            <option value="">Select resource type</option>
+                            <option value="STUDY_ROOM">Study Room</option>
+                            <option value="LAB">Laboratory</option>
+                            <option value="MEETING_ROOM">Meeting Room</option>
+                            <option value="EQUIPMENT">Equipment</option>
+
+                        </select>
+
+                        @if (resourceForm.controls.type.invalid &&
+                        resourceForm.controls.type.touched) {
+
+                        <p id="resource-type-error" class="field-error">
+                            Please select a resource type.
+                        </p>
+
+                        }
+
+                    </div>
+
+                    <!-- Capacity -->
+                    <div class="form-group capacity-column">
+
+                        <div class="capacity-heading">
+                            <label for="resource-capacity">Capacity</label>
+                        </div>
+
+                        <input id="resource-capacity" type="text" inputmode="numeric" formControlName="capacity"
+                            [attr.aria-invalid]="resourceForm.controls.capacity.invalid && resourceForm.controls.capacity.touched"
+                            [attr.aria-describedby]="resourceForm.controls.capacity.invalid && resourceForm.controls.capacity.touched ? 'resource-capacity-error' : null" />
+
+                        @if (resourceForm.controls.capacity.touched) {
+
+                        @if (resourceForm.controls.capacity.hasError('required')) {
+
+                        <p id="resource-capacity-error" class="field-error">
+                            Resource capacity is required.
+                        </p>
+
+                        } @else if (resourceForm.controls.capacity.hasError('pattern')) {
+
+                        <p id="resource-capacity-error" class="field-error">
+                            Capacity must be a positive whole number.
+                        </p>
+
+                        }
+
+                        }
+
+                    </div>
+
+                </div>
+
+                <!-- Location -->
+                <div class="form-group">
+
+                    <label for="resource-location">Location</label>
+
+                    <input id="resource-location" type="text" placeholder="e.g. Main Library" formControlName="location"
+                        [attr.aria-invalid]="resourceForm.controls.location.invalid && resourceForm.controls.location.touched"
+                        [attr.aria-describedby]="resourceForm.controls.location.invalid && resourceForm.controls.location.touched ? 'resource-location-error' : null"
+                        required />
+
+                    <div class="field-feedback">
+
+                        <div class="field-feedback-error">
+                            @if (resourceForm.controls.location.invalid &&
+                            resourceForm.controls.location.touched) {
+
+                            <p id="resource-location-error" class="field-error">
+
+                                @if (resourceForm.controls.location.hasError('required')) {
+                                Resource location is required.
+                                } @else if (resourceForm.controls.location.hasError('maxlength')) {
+                                Resource location cannot exceed 100 characters.
+                                }
+
+                            </p>
+
+                            }
+                        </div>
+
+                        <p class="character-counter"
+                            [class.counter-error]="resourceForm.controls.location.value.length > 100">
+                            {{ resourceForm.controls.location.value.length }} / 100 characters
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+
+                    <label for="resource-description">Description</label>
+
+                    <textarea id="resource-description" rows="4" placeholder="Enter resource description"
+                        formControlName="description"
+                        [attr.aria-invalid]="resourceForm.controls.description.invalid && resourceForm.controls.description.touched"
+                        [attr.aria-describedby]="resourceForm.controls.description.invalid && resourceForm.controls.description.touched
+            ? 'resource-description-privacy resource-description-error'
+            : 'resource-description-privacy'"></textarea>
+
+                    <div class="privacy-feedback">
+
+                        <p id="resource-description-privacy" class="privacy-hint">
+                            Do not include personal or sensitive information in this field.
+                        </p>
+
+                        <p class="character-counter"
+                            [class.counter-error]="resourceForm.controls.description.value.length > 500">
+                            {{ resourceForm.controls.description.value.length }} / 500 characters
+                        </p>
+
+                    </div>
+
+                    @if (resourceForm.controls.description.hasError('maxlength') &&
+                    resourceForm.controls.description.touched) {
+
+                    <p id="resource-description-error" class="field-error">
+                        Description cannot exceed 500 characters.
+                    </p>
+
+                    }
+
+                </div>
+
+                <!-- Opening Time -->
+                <div class="form-group">
+
+                    <label for="opening-time">Opening Time</label>
+
+                    <input id="opening-time" type="time" formControlName="openingTime"
+                        [attr.aria-invalid]="!!timeError && (resourceForm.controls.openingTime.touched || resourceForm.controls.closingTime.touched)"
+                        [attr.aria-describedby]="timeError && (resourceForm.controls.openingTime.touched || resourceForm.controls.closingTime.touched) ? 'resource-time-error' : null" />
+
+                </div>
+
+                <!-- Closing Time -->
+                <div class="form-group">
+
+                    <label for="closing-time">Closing Time</label>
+
+                    <input id="closing-time" type="time" formControlName="closingTime"
+                        [attr.aria-invalid]="!!timeError && (resourceForm.controls.openingTime.touched || resourceForm.controls.closingTime.touched)"
+                        [attr.aria-describedby]="timeError && (resourceForm.controls.openingTime.touched || resourceForm.controls.closingTime.touched) ? 'resource-time-error' : null" />
+
+                    @if (
+                    timeError &&
+                    (
+                    resourceForm.controls.openingTime.touched ||
+                    resourceForm.controls.closingTime.touched
+                    )
+                    ) {
+
+                    <p id="resource-time-error" class="field-error" role="status">
+                        {{ timeError }}
+                    </p>
+
+                    }
+
+                </div>
+
+                <!-- Form buttons -->
+                <div class="form-actions">
+
+                    <a routerLink="/admin/resources" class="cancel-button">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="save-button" [disabled]="isSaving || isLoadingResource">
+                        {{ isSaving
+                        ? 'Saving...'
+                        : isEditMode
+                        ? 'Save Changes'
+                        : 'Add Resource' }}
+                    </button>
+
+                </div>
+
+            </form>
+
+            @if (formMessage) {
+            <p class="form-message" role="status">
+                {{ formMessage }}
+            </p>
+            }
+
+        </section>
+
+    </main>
+
+    <app-footer></app-footer>
+
+</div>

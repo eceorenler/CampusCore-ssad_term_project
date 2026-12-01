@@ -63,40 +63,144 @@
 
             <hr />
 
-            <section class="reservation-section" aria-labelledby="availability-title">
+            <!-- Reservation form -->
+            <section class="reservation-section">
 
-                <h2 id="availability-title">Check Availability</h2>
+                <h2>Make a Reservation</h2>
 
-                <p>Select a date and time to check whether this resource is available.</p>
+                <p>Select your preferred date and time.</p>
 
-                <form class="reservation-form" [formGroup]="availabilityForm" (ngSubmit)="checkAvailability()">
+                <form class="reservation-form" [formGroup]="reservationForm" (ngSubmit)="onReserve()">
 
+                    <!-- Date -->
                     <div class="form-group">
-                        <label for="availability-date">Date</label>
-                        <input id="availability-date" type="date" formControlName="date" required />
+
+                        <label for="reservation-date">
+                            Date
+                        </label>
+
+                        <input id="reservation-date" name="date" type="date" formControlName="date" required
+                            [min]="todayDate"
+                            [attr.aria-invalid]="isPastDate || (reservationForm.controls.date.invalid && reservationForm.controls.date.touched)"
+                            [attr.aria-describedby]="isPastDate ? 'date-past-error' : (reservationForm.controls.date.invalid && reservationForm.controls.date.touched ? 'date-error' : null)" />
+
+                        @if (isPastDate) {
+                        <small id="date-past-error" class="field-error" role="alert">
+                            Reservation date cannot be in the past.
+                        </small>
+                        } @else if (reservationForm.controls.date.touched &&
+                        reservationForm.controls.date.hasError('required')) {
+                        <small id="date-error" class="field-error">
+                            Please select a reservation date.
+                        </small>
+                        }
+
                     </div>
 
+                    <!-- Start Time -->
                     <div class="form-group">
-                        <label for="availability-start">Start Time</label>
-                        <input id="availability-start" type="time" formControlName="startTime" required />
+
+                        <label for="start-time">
+                            Start Time
+                        </label>
+
+                        <input id="start-time" name="startTime" type="time" formControlName="startTime" required
+                            [attr.aria-invalid]="reservationForm.controls.startTime.invalid && reservationForm.controls.startTime.touched"
+                            [attr.aria-describedby]="reservationForm.controls.startTime.invalid && reservationForm.controls.startTime.touched ? 'start-time-error' : null" />
+
+                        @if (reservationForm.controls.startTime.touched &&
+                        reservationForm.controls.startTime.hasError('required')) {
+                        <small id="start-time-error" class="field-error">
+                            Please select a start time.
+                        </small>
+                        }
+
                     </div>
 
+                    <!-- End Time -->
                     <div class="form-group">
-                        <label for="availability-end">End Time</label>
-                        <input id="availability-end" type="time" formControlName="endTime" required />
+
+                        <label for="end-time">
+                            End Time
+                        </label>
+
+                        <input id="end-time" name="endTime" type="time" formControlName="endTime" required
+                            [attr.aria-invalid]="reservationForm.controls.endTime.invalid && reservationForm.controls.endTime.touched"
+                            [attr.aria-describedby]="reservationForm.controls.endTime.invalid && reservationForm.controls.endTime.touched ? 'end-time-error' : null" />
+
+                        @if (reservationForm.controls.endTime.touched &&
+                        reservationForm.controls.endTime.hasError('required')) {
+                        <small id="end-time-error" class="field-error">
+                            Please select an end time.
+                        </small>
+                        }
+
                     </div>
 
-                    <button type="submit" class="reserve-button" [disabled]="isCheckingAvailability">
 
-                        {{ isCheckingAvailability ? 'Checking...' : 'Check Availability' }}
+                    <!-- Check resource availability -->
+                    <button type="button" class="check-availability-button" (click)="checkAvailability()" [disabled]="reservationForm.invalid ||
+        isPastDate ||
+        !!timeValidationError ||
+        isLoading ||
+        isCheckingAvailability ||
+        isSubmitting">
+
+                        {{ isCheckingAvailability
+                        ? 'Checking Availability...'
+                        : 'Check Availability' }}
+
+                    </button>
+
+                    <!-- Availability feedback -->
+                    @if (availabilityMessage) {
+                    <div class="availability-feedback" [class.availability-success]="availabilityChecked && isAvailable"
+                        [class.availability-error]="!availabilityChecked || !isAvailable" role="status"
+                        aria-live="polite">
+
+                        {{ availabilityMessage }}
+
+                    </div>
+                    }
+
+                    <!-- Create reservation -->
+                    <button type="submit" class="reserve-button" [disabled]="reservationForm.invalid ||
+        isPastDate ||
+        !!timeValidationError ||
+        isLoading ||
+        isSubmitting ||
+        isCheckingAvailability ||
+        !availabilityChecked ||
+        !isAvailable">
+
+                        {{ isSubmitting
+                        ? 'Creating Reservation...'
+                        : 'Reserve Now' }}
 
                     </button>
 
                 </form>
 
-                @if (availabilityMessage) {
-                <p class="reservation-message" role="status" aria-live="polite">
-                    {{ availabilityMessage }}
+                <!-- Date and time validation errors -->
+                @if (timeValidationError) {
+                <p class="date-time-error" role="alert">
+                    {{ timeValidationError }}
+                </p>
+                }
+
+
+                <!-- Backend reservation errors -->
+                @if (reservationError) {
+                <p class="date-time-error" role="alert">
+                    {{ reservationError }}
+                </p>
+                }
+
+                <!-- Successful reservation -->
+                @if (createdReservation) {
+                <p class="reservation-message" role="status">
+                    Reservation #{{ createdReservation.id }}
+                    created successfully!
                 </p>
                 }
 
@@ -122,5 +226,7 @@
         }
 
     </main>
+
+    <app-footer></app-footer>
 
 </div>

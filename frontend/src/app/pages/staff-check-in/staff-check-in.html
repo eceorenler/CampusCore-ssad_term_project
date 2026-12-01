@@ -1,0 +1,128 @@
+<div class="staff-page">
+
+    <!-- Shared Staff-Aware Navigation -->
+    <app-student-navbar></app-student-navbar>
+
+    <main class="staff-content">
+
+        <!-- Page heading -->
+        <section class="page-heading">
+            <h1>QR Check-in Verification</h1>
+            <p>
+                Verify student reservations for campus resources.
+            </p>
+        </section>
+
+        <!-- Verification card -->
+        <section class="verification-card">
+
+            <!-- Camera-based QR scanner -->
+            <div class="scanner-placeholder">
+
+                <h2>QR Scanner</h2>
+
+                @if (!isScannerOpen) {
+
+                <p>Scan a student's QR code using your camera.</p>
+
+                <button type="button" class="verify-button" [disabled]="isVerifying" (click)="startScanner()">
+                    Start Camera
+                </button>
+
+                } @else {
+
+                <p>Position the student's QR code in front of the camera.</p>
+
+                <zxing-scanner [autostart]="true" (scanSuccess)="onQrScanned($event)">
+                </zxing-scanner>
+
+                <button type="button" class="verify-button" (click)="stopScanner()">
+                    Stop Camera
+                </button>
+
+                }
+
+            </div>
+
+            <!-- QR token input -->
+            <div class="form-group">
+                <label for="qr-token">QR Token</label>
+
+                <input id="qr-token" type="text" placeholder="Enter or scan QR token" autocomplete="off"
+                    spellcheck="false" maxlength="200" [(ngModel)]="qrToken" [disabled]="isVerifying" />
+
+                <small class="qr-token-help">
+                    Enter the secure token from the student's QR code.
+                </small>
+            </div>
+
+            <!-- Resource selection -->
+            <div class="form-group">
+                <label for="resource-id">Campus Resource</label>
+
+                <select id="resource-id" [(ngModel)]="resourceId" [disabled]="isVerifying || isLoadingResources">
+
+                    <option [ngValue]="null">
+                        Select a resource
+                    </option>
+
+                    @for (resource of resources; track resource.id) {
+                    <option [ngValue]="resource.id">
+                        {{ resource.name }} - {{ resource.location || 'Location unavailable' }}
+                    </option>
+                    }
+
+                </select>
+
+                @if (isLoadingResources) {
+                <small role="status">Loading resources...</small>
+                }
+
+                @if (resourceError) {
+                <small role="alert">{{ resourceError }}</small>
+                }
+            </div>
+
+            <!-- Verification button -->
+            <button type="button" class="verify-button" [disabled]="isVerifying || !qrToken.trim() || !resourceId"
+                (click)="verifyCheckIn()">
+                {{ isVerifying ? 'Verifying...' : 'Verify Check-in' }}
+            </button>
+
+            <!-- Verification results -->
+            @if (verificationStatus === 'success') {
+
+            <div class="verification-result success" role="status">
+                <h2>Check-in Successful!</h2>
+
+                <p>
+                    {{ verificationMessage }}
+                </p>
+
+                <p>Reservation ID: {{ reservationId }}</p>
+                <p>Reservation Holder: {{ holderName }}</p>
+                <p>Please compare the holder's name with their student ID card.</p>
+
+            </div>
+
+            }
+
+            @if (verificationStatus === 'error') {
+
+            <div class="verification-result error" role="alert">
+                <h2>Verification Failed</h2>
+
+                <p>
+                    {{ verificationMessage }}
+                </p>
+            </div>
+
+            }
+
+        </section>
+
+    </main>
+
+    <app-footer></app-footer>
+
+</div>

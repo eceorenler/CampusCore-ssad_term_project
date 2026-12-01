@@ -1,0 +1,220 @@
+/* Privacy Notice page */
+.privacy-page {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 88px 24px 48px;
+    box-sizing: border-box;
+
+    background-color: var(--cc-bg);
+    color: var(--cc-text);
+    font-family: Inter, Arial, sans-serif;
+}
+
+/* Shared theme switch */
+.privacy-theme-switch {
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    z-index: 10;
+}
+
+/* Main privacy card */
+.privacy-card {
+    width: 100%;
+    max-width: 850px;
+    padding: 44px;
+    box-sizing: border-box;
+
+    background-color: var(--cc-surface);
+    border: 1px solid var(--cc-border);
+    border-radius: 16px;
+}
+
+/* CampusCore branding */
+.privacy-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.privacy-logo {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    object-fit: contain;
+}
+
+.privacy-brand .light-logo {
+    display: block;
+}
+
+.privacy-brand .dark-logo {
+    display: none;
+}
+
+:host-context([data-theme="dark"]) .privacy-brand .light-logo {
+    display: none;
+}
+
+:host-context([data-theme="dark"]) .privacy-brand .dark-logo {
+    display: block;
+    filter: brightness(1.15) contrast(1.05);
+}
+
+/* Back navigation */
+.back-link {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: var(--cc-heading);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* Privacy Notice heading */
+.privacy-header {
+    padding-bottom: 24px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--cc-border);
+}
+
+.privacy-header h1 {
+    margin: 0 0 10px;
+    color: var(--cc-text);
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.privacy-header p {
+    margin: 0;
+    color: var(--cc-text-secondary);
+    font-size: 15px;
+}
+
+/* Privacy Notice content */
+.privacy-content {
+    color: var(--cc-text);
+    font-size: 15px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.privacy-content h2 {
+    margin: 28px 0 12px;
+    color: var(--cc-heading);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.privacy-content p {
+    margin: 0 0 16px;
+}
+
+.privacy-content ul {
+    margin: 12px 0 20px;
+    padding-left: 24px;
+}
+
+.privacy-content li {
+    margin-bottom: 8px;
+}
+
+.privacy-content a {
+    color: var(--cc-heading);
+    text-decoration: underline;
+}
+
+/* Course demo privacy information */
+.demo-notice {
+    margin-top: 24px;
+    padding: 18px 20px;
+    background-color: var(--cc-bg);
+    border: 1px solid var(--cc-border);
+    border-radius: 8px;
+}
+
+.demo-notice strong {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--cc-heading);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.demo-notice p {
+    margin: 0;
+    color: var(--cc-text-secondary);
+    font-size: 14px;
+}
+
+/* Return to Login */
+.privacy-actions {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--cc-border);
+}
+
+.login-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    padding: 12px 20px;
+    box-sizing: border-box;
+
+    background-color: var(--cc-brand);
+    color: #FFFFFF;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-link:hover {
+    background-color: var(--cc-brand-hover);
+}
+
+/* Keyboard accessibility */
+.back-link:focus-visible,
+.login-link:focus-visible,
+.privacy-content a:focus-visible {
+    outline: 2px solid var(--cc-heading);
+    outline-offset: 3px;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+
+    .privacy-page {
+        padding: 80px 16px 24px;
+    }
+
+    .privacy-card {
+        padding: 28px 22px;
+    }
+
+    .privacy-theme-switch {
+        top: 20px;
+        right: 20px;
+    }
+
+    .privacy-header h1 {
+        font-size: 27px;
+    }
+
+    .privacy-logo {
+        max-width: 220px;
+    }
+}

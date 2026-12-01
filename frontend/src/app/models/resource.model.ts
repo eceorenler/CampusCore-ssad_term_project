@@ -28,3 +28,10 @@ export interface ResourceListResponse {
   page_size: number;
   total: number;
 }
+
+// Availability preview returned by FastAPI.
+export interface AvailabilityResponse {
+  resource_id: number;
+  available: boolean;
+  reason: string | null;
+}

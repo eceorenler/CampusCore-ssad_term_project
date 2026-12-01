@@ -1,0 +1,212 @@
+<div class="admin-page">
+
+    <!-- Shared Admin Navigation -->
+    <app-admin-navbar></app-admin-navbar>
+
+    <main class="admin-content">
+
+        <a routerLink="/admin/maintenance" class="back-link">
+            ← Back to Maintenance Closures
+        </a>
+
+        <section class="form-card">
+
+            <h1>Schedule Maintenance Closure</h1>
+
+            <p class="form-description">
+                Choose a resource and the period when it will be unavailable.
+            </p>
+
+            <form class="closure-form" [formGroup]="closureForm" (ngSubmit)="onSchedule()" novalidate>
+
+                <!-- Resource selection -->
+                <div class="form-group full-width">
+                    <label for="closure-resource">Resource</label>
+
+                    <select id="closure-resource" formControlName="resourceId"
+                        [disabled]="isLoadingResources || !!resourceError" required
+                        [attr.aria-invalid]="closureForm.controls.resourceId.invalid && closureForm.controls.resourceId.touched"
+                        [attr.aria-describedby]="closureForm.controls.resourceId.invalid && closureForm.controls.resourceId.touched ? 'closure-resource-error' : null">
+
+                        <option value="">Select a resource</option>
+
+                        @for (resource of resources; track resource.id) {
+                        <option [value]="resource.id">
+                            {{ resource.name }} — {{ resource.location }}
+                        </option>
+                        }
+                    </select>
+
+                    @if (isLoadingResources) {
+                    <p role="status">Loading resources...</p>
+                    }
+
+                    @if (resourceError) {
+                    <p role="alert">{{ resourceError }}</p>
+                    }
+
+                    @if (closureForm.controls.resourceId.invalid &&
+                    closureForm.controls.resourceId.touched) {
+                    <p id="closure-resource-error" class="field-error">
+                        Please select a resource.
+                    </p>
+                    }
+                </div>
+
+                <!-- Start date -->
+                <div class="form-group">
+                    <label for="start-date">Start Date</label>
+                    <input id="start-date" type="date" formControlName="startDate"
+                        [attr.aria-invalid]="closureForm.controls.startDate.invalid && closureForm.controls.startDate.touched"
+                        [attr.aria-describedby]="closureForm.controls.startDate.invalid && closureForm.controls.startDate.touched ? 'closure-start-date-error' : null"
+                        required />
+
+                    @if (closureForm.controls.startDate.invalid &&
+                    closureForm.controls.startDate.touched) {
+                    <p id="closure-start-date-error" class="field-error">
+                        Start date is required.
+                    </p>
+                    }
+
+                </div>
+
+                <!-- Start time -->
+                <div class="form-group">
+                    <label for="start-time">Start Time</label>
+                    <input id="start-time" type="time" formControlName="startTime"
+                        [attr.aria-invalid]="closureForm.controls.startTime.invalid && closureForm.controls.startTime.touched"
+                        [attr.aria-describedby]="closureForm.controls.startTime.invalid && closureForm.controls.startTime.touched ? 'closure-start-time-error' : null"
+                        required />
+
+                    @if (closureForm.controls.startTime.invalid &&
+                    closureForm.controls.startTime.touched) {
+
+                    <p id="closure-start-time-error" class="field-error">
+                        Start time is required.
+                    </p>
+
+                    }
+
+                </div>
+
+                <!-- End date -->
+                <div class="form-group">
+                    <label for="end-date">End Date</label>
+                    <input id="end-date" type="date" formControlName="endDate"
+                        [attr.aria-invalid]="closureForm.controls.endDate.invalid && closureForm.controls.endDate.touched"
+                        [attr.aria-describedby]="closureForm.controls.endDate.invalid && closureForm.controls.endDate.touched ? 'closure-end-date-error' : null"
+                        required />
+
+                    @if (closureForm.controls.endDate.invalid &&
+                    closureForm.controls.endDate.touched) {
+                    <p id="closure-end-date-error" class="field-error">
+                        End date is required.
+                    </p>
+                    }
+
+                </div>
+
+                <!-- End time -->
+                <div class="form-group">
+                    <label for="end-time">End Time</label>
+                    <input id="end-time" type="time" formControlName="endTime"
+                        [attr.aria-invalid]="closureForm.controls.endTime.invalid && closureForm.controls.endTime.touched"
+                        [attr.aria-describedby]="closureForm.controls.endTime.invalid && closureForm.controls.endTime.touched ? 'closure-end-time-error' : null"
+                        required />
+
+                    @if (closureForm.controls.endTime.invalid &&
+                    closureForm.controls.endTime.touched) {
+
+                    <p id="closure-end-time-error" class="field-error">
+                        End time is required.
+                    </p>
+
+                    }
+
+                </div>
+
+                <!-- Date and time relationship validation -->
+                @if (
+                dateTimeError &&
+                closureForm.controls.startDate.valid &&
+                closureForm.controls.startTime.valid &&
+                closureForm.controls.endDate.valid &&
+                closureForm.controls.endTime.valid
+                ) {
+                <p id="closure-datetime-error" class="field-error datetime-error" role="status">
+                    {{ dateTimeError }}
+                </p>
+                }
+
+                <!-- Maintenance reason -->
+                <div class="form-group full-width">
+
+                    <label for="closure-reason">Reason (Optional)</label>
+
+                    <textarea id="closure-reason" rows="4" formControlName="reason"
+                        placeholder="e.g. Scheduled equipment maintenance"
+                        [attr.aria-invalid]="closureForm.controls.reason.invalid && closureForm.controls.reason.touched"
+                        [attr.aria-describedby]="closureForm.controls.reason.invalid && closureForm.controls.reason.touched
+            ? 'closure-reason-privacy closure-reason-error'
+            : 'closure-reason-privacy'"></textarea>
+
+                    <!-- Privacy guidance and character counter -->
+                    <div class="privacy-feedback">
+
+                        <p id="closure-reason-privacy" class="privacy-hint">
+                            Do not include personal or sensitive information in this field.
+                        </p>
+
+                        <p class="character-counter"
+                            [class.counter-error]="closureForm.controls.reason.value.length > 255">
+                            {{ closureForm.controls.reason.value.length }} / 255 characters
+                        </p>
+
+                    </div>
+
+                    @if (closureForm.controls.reason.hasError('maxlength') &&
+                    closureForm.controls.reason.touched) {
+
+                    <p id="closure-reason-error" class="field-error">
+                        Maintenance reason cannot exceed 255 characters.
+                    </p>
+
+                    }
+
+                </div>
+
+                <!-- Important warning -->
+                <div class="closure-warning full-width" role="note">
+                    <strong>Important:</strong>
+                    Scheduling a maintenance closure will cancel overlapping
+                    future confirmed reservations when processed by the backend.
+                </div>
+
+                <!-- Form actions -->
+                <div class="form-actions">
+                    <a routerLink="/admin/maintenance" class="cancel-button">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="schedule-button"
+                        [disabled]="isScheduling || isLoadingResources || !!resourceError">
+                        {{ isScheduling ? 'Scheduling...' : 'Schedule Closure' }}
+                    </button>
+
+                </div>
+
+            </form>
+
+            @if (formMessage) {
+            <p class="form-message" role="status">
+                {{ formMessage }}
+            </p>
+            }
+
+        </section>
+
+    </main>
+
+    <app-footer></app-footer>
+
+</div>

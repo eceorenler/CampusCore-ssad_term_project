@@ -1,0 +1,570 @@
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.admin-page {
+    min-height: 100vh;
+    background-color: #F5F7FB;
+    font-family: Inter, Arial, sans-serif;
+}
+
+.logo {
+    color: #1E3A5F;
+    font-size: 26px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.nav-links a,
+.nav-links span {
+    color: #64748B;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+.nav-links a.active {
+    color: #1E3A5F;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.admin-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 28px;
+    color: #1E3A5F;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   FORM CARD
+========================================= */
+
+.form-card {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 40px;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.form-card h1 {
+    margin: 0 0 12px;
+    color: #1E293B;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.form-description {
+    margin: 0 0 32px;
+    color: #64748B;
+    font-size: 15px;
+}
+
+
+/* =========================================
+   FORM LAYOUT
+========================================= */
+
+.resource-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.form-group label {
+    color: #334155;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* All form inputs */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    display: block;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #1E293B;
+    font-family: inherit;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.form-group input,
+.form-group select {
+    height: 48px;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: 2px solid #93B4D8;
+    outline-offset: 1px;
+}
+
+/* Full-width fields */
+.form-group:has(#resource-name),
+.form-group:has(#resource-location),
+.form-group:has(#resource-description) {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================
+   RESOURCE TYPE + CAPACITY
+========================================= */
+
+/*
+   IMPORTANT:
+   This row spans BOTH columns of
+   the main resource-form grid.
+*/
+
+.resource-type-capacity-row {
+    grid-column: 1 / -1;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    width: 100%;
+    gap: 20px;
+    align-items: start;
+}
+
+/* Both columns occupy equal space */
+.resource-type-column,
+.capacity-column {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+
+/* Make inputs fill their columns */
+.resource-type-column select,
+.capacity-column input {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+/* Capacity heading */
+.capacity-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 18px;
+}
+
+.capacity-heading label {
+    margin: 0;
+}
+
+.capacity-limit {
+    color: #94A3B8;
+    font-size: 12px;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   VALIDATION FEEDBACK
+========================================= */
+
+.field-error {
+    margin: 6px 0 0;
+    color: #B91C1C;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Invalid inputs */
+.form-group input[aria-invalid="true"],
+.form-group select[aria-invalid="true"],
+.form-group textarea[aria-invalid="true"] {
+    border-color: #DC2626;
+}
+
+.form-group input[aria-invalid="true"]:focus,
+.form-group select[aria-invalid="true"]:focus,
+.form-group textarea[aria-invalid="true"]:focus {
+    outline: 2px solid #DC2626;
+    outline-offset: 2px;
+}
+
+/* Error message + counter on one line */
+.field-feedback {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 6px;
+    min-height: 18px;
+}
+
+.field-feedback-error {
+    flex: 1;
+    min-width: 0;
+}
+
+.field-feedback .field-error {
+    margin: 0;
+}
+
+/* Character counters */
+.character-counter {
+    margin: 6px 0 0;
+    color: #64748B;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: right;
+}
+
+.field-feedback .character-counter {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.character-counter.counter-error {
+    color: #B91C1C;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   FORM ACTION BUTTONS
+========================================= */
+
+.form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.cancel-button,
+.save-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.cancel-button {
+    background-color: #FFFFFF;
+    color: #1E3A5F;
+    border: 1px solid #CBD5E1;
+}
+
+.cancel-button:hover {
+    background-color: #F1F5F9;
+}
+
+.save-button {
+    background-color: #1E3A5F;
+    color: #FFFFFF;
+    border: none;
+    cursor: pointer;
+}
+
+.save-button:hover {
+    background-color: #294F7D;
+}
+
+.save-button:disabled {
+    background-color: #94A3B8;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   FORM MESSAGE
+========================================= */
+
+.form-message {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background-color: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 8px;
+    color: #1E3A5F;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 700px) {
+
+    .admin-content {
+        padding: 24px 16px;
+    }
+
+    .form-card {
+        padding: 26px 20px;
+    }
+
+    .form-card h1 {
+        font-size: 26px;
+    }
+
+    .resource-form {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .cancel-button,
+    .save-button {
+        width: 100%;
+    }
+
+}
+
+/* Stack Resource Type and Capacity on mobile */
+@media (max-width: 600px) {
+
+    .resource-type-capacity-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+}
+
+/* =========================================
+   CampusCore Add/Edit Resource Theme
+   ========================================= */
+
+/* Page background */
+.admin-page {
+    background-color: var(--cc-bg);
+    color: var(--cc-text);
+}
+
+/* Back navigation */
+.back-link {
+    color: var(--cc-heading);
+}
+
+/* Main form card */
+.form-card {
+    background-color: var(--cc-surface);
+    border-color: var(--cc-border);
+}
+
+.form-card h1 {
+    color: var(--cc-text);
+}
+
+.form-description {
+    color: var(--cc-text-secondary);
+}
+
+/* Form labels */
+.form-group label {
+    color: var(--cc-text);
+}
+
+/* Inputs, dropdowns and textareas */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    background-color: var(--cc-input);
+    color: var(--cc-text);
+    border-color: var(--cc-input-border);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--cc-placeholder);
+}
+
+/* Focus states */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline-color: var(--cc-brand-hover);
+}
+
+/* Character counters */
+.character-counter,
+.capacity-limit {
+    color: var(--cc-text-secondary);
+}
+
+/* Validation errors */
+.field-error,
+.character-counter.counter-error {
+    color: var(--cc-error-text);
+}
+
+.form-group input[aria-invalid="true"],
+.form-group select[aria-invalid="true"],
+.form-group textarea[aria-invalid="true"] {
+    border-color: var(--cc-error-text);
+}
+
+.form-group input[aria-invalid="true"]:focus,
+.form-group select[aria-invalid="true"]:focus,
+.form-group textarea[aria-invalid="true"]:focus {
+    outline-color: var(--cc-error-text);
+}
+
+/* Cancel button */
+.cancel-button {
+    background-color: var(--cc-input);
+    color: var(--cc-text);
+    border-color: var(--cc-input-border);
+}
+
+.cancel-button:hover {
+    background-color: var(--cc-bg);
+}
+
+/* Save button */
+.save-button {
+    background-color: var(--cc-brand);
+    color: #FFFFFF;
+}
+
+.save-button:hover:not(:disabled) {
+    background-color: var(--cc-brand-hover);
+}
+
+/* Form feedback */
+.form-message {
+    background-color: var(--cc-input);
+    color: var(--cc-text);
+    border-color: var(--cc-border);
+}
+
+/* Keyboard accessibility */
+.back-link:focus-visible,
+.cancel-button:focus-visible,
+.save-button:focus-visible {
+    outline: 2px solid var(--cc-heading);
+    outline-offset: 3px;
+}
+
+/* Make native time picker icons visible in Dark Mode */
+:host-context([data-theme="dark"]) input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.75;
+    cursor: pointer;
+}
+
+/* =========================================
+   Admin Resource Form - Footer Layout
+   ========================================= */
+
+.admin-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.admin-content {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 1000px;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.admin-page>app-footer {
+    flex-shrink: 0;
+}
+
+/* Privacy guidance and character counter alignment */
+.privacy-feedback {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.privacy-hint {
+    margin: 0;
+    color: var(--cc-text-secondary);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.privacy-feedback .character-counter {
+    margin: 0;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .privacy-feedback {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .privacy-feedback .character-counter {
+        margin-left: auto;
+    }
+}
