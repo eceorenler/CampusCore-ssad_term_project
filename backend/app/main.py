@@ -33,9 +33,11 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(
     title="CampusCore API",
-    version="1.3.0",
-    docs_url="/api/v1/docs",
-    openapi_url="/api/v1/openapi.json",
+    version="1.4.0",
+    # Spec v1.4 section 12.1: Swagger, ReDoc and the OpenAPI schema are disabled in production.
+    docs_url=None if settings.is_production else "/api/v1/docs",
+    redoc_url=None,
+    openapi_url=None if settings.is_production else "/api/v1/openapi.json",
     lifespan=lifespan,
 )
 

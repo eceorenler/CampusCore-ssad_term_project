@@ -80,9 +80,8 @@ def availability(db: Session, user: User, resource_id: int, start: datetime, end
     now = clock.utcnow()
     rules.validate_interval(start, end, now)
 
-    resource = db.get(Resource, resource_id)
-    if resource is None:
-        raise _not_found()
+    # Spec v1.4: inactive resource -> 404 for STUDENT/STAFF; ADMIN gets available=false, RESOURCE_INACTIVE.
+    resource = get_visible_resource(db, user, resource_id)
 
     reason = None
     if not resource.is_active:

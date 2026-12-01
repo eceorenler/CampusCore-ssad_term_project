@@ -3,7 +3,7 @@
 import logging
 from datetime import datetime
 
-from sqlalchemy import func, or_, select
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.orm import Session
 
 from app.core import clock
@@ -178,7 +178,12 @@ def list_users(db: Session, search: str | None, role: Role | None, offset: int, 
 
 
 def change_role(db: Session, admin: User, user_id: int, new_role: Role) -> User:
-    """Audited; never removes the last active ADMIN; revokes the user's sessions after a change."""
+    """Audited; never removes the last active ADMIN; revokes the user's sessions after a change.
+
+    Spec v1.4: promotion to ADMIN also cancels the user's future CONFIRMED reservations in the
+    same transaction (ADMIN cannot hold bookings, R9). Already-started reservations are left
+    unchanged (System Architect decision, 1 December 2026).
+    """
     try:
         # Lock all active admins so two simultaneous demotions cannot both pass the check.
         active_admin_ids = set(db.scalars(
@@ -196,11 +201,25 @@ def change_role(db: Session, admin: User, user_id: int, new_role: Role) -> User:
             raise AppError(409, "LAST_ADMIN", "The last active administrator cannot be demoted.")
 
         target.role = new_role.value
+        cancelled_ids: list[int] = []
+        if new_role == Role.ADMIN:
+            cancelled_ids = list(db.scalars(
+                update(Reservation)
+                .where(
+                    Reservation.user_id == target.id,
+                    Reservation.status == ReservationStatus.CONFIRMED.value,
+                    Reservation.start_time > clock.utcnow(),
+                )
+                .values(status=ReservationStatus.CANCELLED.value, cancellation_reason="ROLE_CHANGE")
+                .returning(Reservation.id)
+                .execution_options(synchronize_session=False)
+            ))
         revoke_all_sessions(db, target.id)
         db.commit()
     except Exception:
         db.rollback()
         raise
 
-    audit_log.info("role change user=%s %s -> %s by admin=%s", target.id, old_role, new_role.value, admin.id)
+    audit_log.info("role change user=%s %s -> %s by admin=%s cancelled_reservations=%s",
+                   target.id, old_role, new_role.value, admin.id, cancelled_ids)
     return target

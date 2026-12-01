@@ -1,7 +1,8 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class LoginRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")  # spec v1.4: unknown fields -> 422
     email: str = Field(min_length=3, max_length=255)
     password: str = Field(min_length=1, max_length=256)
 

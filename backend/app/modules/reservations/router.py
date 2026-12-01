@@ -20,11 +20,14 @@ from app.modules.reservations.schemas import (
 router = APIRouter(prefix="/reservations", tags=["reservations"])
 
 # R2 / R9: STUDENT and STAFF can book; ADMIN is management-only and gets 403.
-Booker = Annotated[User, Depends(require_roles(Role.STUDENT, Role.STAFF))]
+# One shared dependency object, so FastAPI runs it once per request and, on write routes,
+# before the CSRF check: a wrong role is reported as 403 FORBIDDEN, not CSRF_FAILED (spec v1.4 section 10).
+_booker = require_roles(Role.STUDENT, Role.STAFF)
+Booker = Annotated[User, Depends(_booker)]
+write = [Depends(_booker), Depends(csrf_protect)]
 
 
-@router.post("", response_model=ReservationCreated, status_code=status.HTTP_201_CREATED,
-             dependencies=[Depends(csrf_protect)])
+@router.post("", response_model=ReservationCreated, status_code=status.HTTP_201_CREATED, dependencies=write)
 def create_reservation(body: ReservationCreate, user: Booker, db: DbSession):
     r = service.create(db, user, body.resource_id, body.start_time, body.end_time)
     return ReservationCreated(id=r.id, resource_id=r.resource_id, start_time=r.start_time, end_time=r.end_time,
@@ -50,8 +53,9 @@ def get_reservation(reservation_id: int, user: CurrentUser, db: DbSession):
     return ReservationDetail.model_validate(service.get_for_reader(db, user, reservation_id), from_attributes=True)
 
 
-@router.post("/{reservation_id}/cancel", response_model=ReservationCancelled, dependencies=[Depends(csrf_protect)])
-def cancel_reservation(reservation_id: int, user: CurrentUser, db: DbSession):
+# Spec v1.4: ADMIN gets 403 FORBIDDEN; a STUDENT/STAFF who is not the owner gets 404.
+@router.post("/{reservation_id}/cancel", response_model=ReservationCancelled, dependencies=write)
+def cancel_reservation(reservation_id: int, user: Booker, db: DbSession):
     r = service.cancel(db, user, reservation_id)
     return ReservationCancelled(id=r.id, status=r.status)
 

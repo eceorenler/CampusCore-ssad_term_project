@@ -11,8 +11,10 @@ from app.db.models import CheckIn, Reservation, ReservationStatus, User
 from app.modules.reservations.rules import GRACE
 
 
-def _invalid_qr(message: str = "QR code is not valid.") -> AppError:
-    return AppError(400, "INVALID_QR", message)
+def _invalid_qr() -> AppError:
+    # Spec v1.4: unknown and wrong-resource QR codes get the identical response, so the
+    # response does not reveal whether a token exists for some other resource.
+    return AppError(400, "INVALID_QR", "QR code is not valid.")
 
 
 def verify(db: Session, staff: User, qr_token: str, resource_id: int) -> tuple[Reservation, CheckIn, User]:
@@ -27,7 +29,7 @@ def verify(db: Session, staff: User, qr_token: str, resource_id: int) -> tuple[R
         if reservation is None:
             raise _invalid_qr()
         if reservation.resource_id != resource_id:
-            raise _invalid_qr("This QR code belongs to a different resource.")
+            raise _invalid_qr()
         if reservation.user_id == staff.id:
             raise AppError(409, "SELF_CHECK_IN_FORBIDDEN", "Staff cannot verify their own reservation.")
         if reservation.status != ReservationStatus.CONFIRMED.value:
