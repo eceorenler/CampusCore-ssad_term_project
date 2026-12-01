@@ -1,6 +1,7 @@
 # QR preview and confirmation – agreed design
 
-Status: **approved by the System Architect (Orkun), 1 December 2026.** Implemented in a separate pull request.
+Status: **approved by the System Architect (Orkun), 1 December 2026. Implemented** (`app/modules/check_ins/`,
+tests in `tests/test_qr_preview.py`).
 Spec v1.4 sections 5, 10 and 12.4.
 
 ## Flow
@@ -40,6 +41,17 @@ No new table or migration is needed.
 Same codes as today's verify, plus 409 `PREVIEW_EXPIRED` (confirmation after 2 minutes) and
 400 `INVALID_CONFIRMATION` (token missing, tampered, other STAFF, other session or other reservation).
 
-## Effort
+## For the frontend (staff check-in screen)
 
-About half a day including tests, after the decision. The frontend staff check-in screen needs a second step.
+```
+POST /api/v1/check-ins/preview      {"qr_token": "...", "resource_id": 3}
+200 {"reservation_id": 101, "resource_id": 3, "holder_name": "Example Student",
+     "start_time": "2026-12-03T10:00:00+03:00", "end_time": "2026-12-03T11:00:00+03:00",
+     "confirmation_token": "101.1796200000.ab12...", "expires_at": "2026-12-03T10:07:00+03:00"}
+
+POST /api/v1/check-ins/verify       {"qr_token": "...", "resource_id": 3, "confirmation_token": "101.1796200000.ab12..."}
+200 {"reservation_id": 101, "status": "CHECKED_IN", "checked_in_at": "...", "holder_name": "Example Student"}
+```
+
+Both need the `X-CSRF-Token` header. Show `holder_name` with "Confirm" and "Cancel" buttons; "Cancel" needs
+no API call. On `PREVIEW_EXPIRED` or `INVALID_CONFIRMATION`, ask the staff member to scan again.

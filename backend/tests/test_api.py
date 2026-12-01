@@ -24,8 +24,21 @@ def qr_of(client, reservation_id):
     return r.json()["qr_payload"]
 
 
+def preview(staff, token, resource_id):
+    return staff.post("/check-ins/preview", json={"qr_token": token, "resource_id": resource_id})
+
+
 def verify(staff, token, resource_id):
-    return staff.post("/check-ins/verify", json={"qr_token": token, "resource_id": resource_id})
+    """Full two-step check-in (spec v1.4): preview, then confirm with the returned token.
+
+    If the preview is rejected, its response is returned, so callers see the same error codes
+    as before the two-step flow (INVALID_QR, SELF_CHECK_IN_FORBIDDEN, INVALID_STATUS, ...).
+    """
+    p = preview(staff, token, resource_id)
+    if p.status_code != 200:
+        return p
+    return staff.post("/check-ins/verify", json={
+        "qr_token": token, "resource_id": resource_id, "confirmation_token": p.json()["confirmation_token"]})
 
 
 def error_code(response):
