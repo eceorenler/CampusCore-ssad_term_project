@@ -20,9 +20,16 @@ export const authGuard: CanActivateFn = (route) => {
             return true;
         }
 
-        // Iteration 1 only provides resource pages for Students and Staff.
-        // Unauthorized users return to the login page.
-        return router.createUrlTree(['/login']);
+        // Redirect users to their own dashboard.
+        if (role === 'ADMIN') {
+            return router.createUrlTree(['/admin']);
+        }
+
+        if (role === 'STAFF') {
+            return router.createUrlTree(['/staff/check-in']);
+        }
+
+        return router.createUrlTree(['/resources']);
     };
 
     // If the user is already loaded, check their role.

@@ -1,0 +1,58 @@
+<header class="navbar">
+
+    <a routerLink="/admin" class="logo" aria-label="CampusCore Admin Dashboard">
+
+        <!-- Light Mode Logo -->
+        <img src="/campuscore-logo-horizontal-light-approved.png" alt="" class="navbar-brand-img light-logo" />
+
+        <!-- Dark Mode Logo -->
+        <img src="/campuscore-logo-horizontal-dark.png" alt="" class="navbar-brand-img dark-logo" />
+
+    </a>
+
+    <nav class="nav-links" aria-label="Admin navigation">
+
+        <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+            ariaCurrentWhenActive="page">
+            Dashboard
+        </a>
+
+        <a routerLink="/admin/resources" routerLinkActive="active" ariaCurrentWhenActive="page">
+            Resources
+        </a>
+
+        <a routerLink="/admin/maintenance" routerLinkActive="active" ariaCurrentWhenActive="page">
+            Maintenance
+        </a>
+
+        <a routerLink="/admin/reservations" routerLinkActive="active" ariaCurrentWhenActive="page">
+            Reservations
+        </a>
+
+        <a routerLink="/admin/users" routerLinkActive="active" ariaCurrentWhenActive="page">
+            Users
+        </a>
+
+        <!-- Shared CampusCore Theme Switch -->
+        <app-theme-toggle></app-theme-toggle>
+
+        <!-- Logged-in user information -->
+        @if (currentUser(); as user) {
+        <div class="user-info">
+            <span class="user-name">{{ user.full_name }}</span>
+            <span class="user-role">{{ roleLabel }}</span>
+        </div>
+        }
+
+        <button type="button" class="logout-button" (click)="logout()" [disabled]="isLoggingOut">
+            {{ isLoggingOut ? 'Logging Out...' : 'Logout' }}
+        </button>
+
+    </nav>
+</header>
+
+@if (logoutError) {
+<p class="logout-error" role="alert">
+    {{ logoutError }}
+</p>
+}

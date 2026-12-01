@@ -1,0 +1,171 @@
+<div class="admin-page">
+
+    <!-- Shared Admin Navigation -->
+    <app-admin-navbar></app-admin-navbar>
+
+    <main class="admin-content">
+
+        <!-- Back navigation -->
+        <a routerLink="/admin" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+        <!-- Page heading -->
+        <section class="page-heading">
+            <div>
+                <h1>Resource Management</h1>
+                <p>Manage campus spaces and equipment.</p>
+            </div>
+
+            <a routerLink="/admin/resources/new" class="add-button">
+                + Add Resource
+            </a>
+
+        </section>
+
+        <!-- Deactivation feedback -->
+        @if (deactivationMessage) {
+        <div role="status" class="deactivation-feedback">
+            <p>{{ deactivationMessage }}</p>
+        </div>
+        }
+
+        @if (deactivationError && !showDeactivateModal) {
+        <div role="alert" class="deactivation-feedback">
+            <p>{{ deactivationError }}</p>
+        </div>
+        }
+
+        <!-- Resource list -->
+        <section class="resource-section">
+
+            @if (isLoading) {
+
+            <p role="status">Loading campus resources...</p>
+
+            } @else if (errorMessage) {
+
+            <div role="alert">
+                <p>{{ errorMessage }}</p>
+                <button type="button" (click)="loadResources()">
+                    Try Again
+                </button>
+            </div>
+
+            } @else {
+
+            <table class="resource-table">
+                <thead>
+                    <tr>
+                        <th>Resource Name</th>
+                        <th>Type</th>
+                        <th>Location</th>
+                        <th>Capacity</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @for (resource of resources; track resource.id) {
+
+                    <tr>
+                        <td>{{ resource.name }}</td>
+                        <td>{{ resource.type }}</td>
+                        <td>{{ resource.location || 'N/A' }}</td>
+                        <td>{{ resource.capacity ?? 'N/A' }}</td>
+
+                        <td>
+                            <span class="status-badge" [class.active]="resource.is_active"
+                                [class.inactive]="!resource.is_active">
+                                {{ resource.is_active ? 'Active' : 'Inactive' }}
+                            </span>
+                        </td>
+
+                        <td class="action-cell">
+
+                            <a class="edit-button" [routerLink]="['/admin/resources', resource.id, 'edit']">
+                                Edit
+                            </a>
+
+                            @if (resource.is_active) {
+
+                            <button type="button" (click)="openDeactivateModal(resource)">
+                                Deactivate
+                            </button>
+
+                            }
+
+                        </td>
+                    </tr>
+
+                    } @empty {
+
+                    <tr>
+                        <td colspan="6">
+                            No campus resources found.
+                        </td>
+                    </tr>
+
+                    }
+                </tbody>
+            </table>
+
+            }
+
+        </section>
+
+    </main>
+
+    <!-- Deactivate Resource confirmation modal -->
+    @if (showDeactivateModal && resourceToDeactivate) {
+
+    <div class="modal-overlay">
+
+        <div class="deactivate-modal" role="dialog" aria-modal="true" aria-labelledby="deactivate-modal-title"
+            aria-describedby="deactivate-modal-description">
+
+            <button type="button" class="modal-close" aria-label="Close dialog" (click)="closeDeactivateModal()">
+                &times;
+            </button>
+
+            <h2 id="deactivate-modal-title">
+                Deactivate Resource?
+            </h2>
+
+            <p id="deactivate-modal-description">
+                Are you sure you want to deactivate
+                <strong>{{ resourceToDeactivate.name }}</strong>?
+            </p>
+
+            <p class="modal-warning">
+                This will prevent new reservations for this resource.
+                Existing reservations will not be automatically cancelled.
+            </p>
+
+            @if (deactivationError) {
+            <p role="alert">{{ deactivationError }}</p>
+            }
+
+            <div class="modal-actions">
+
+                <button type="button" class="keep-button" (click)="closeDeactivateModal()">
+                    Keep Active
+                </button>
+
+                <button type="button" class="confirm-deactivate-button" [disabled]="isDeactivating"
+                    (click)="confirmDeactivation()">
+                    {{ isDeactivating ? 'Deactivating...' : 'Deactivate Resource' }}
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    }
+
+    <app-footer></app-footer>
+
+</div>

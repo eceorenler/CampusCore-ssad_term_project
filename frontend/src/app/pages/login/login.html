@@ -1,13 +1,20 @@
 <div class="login-page">
+
+    <!-- Shared CampusCore Theme Switch -->
+    <app-theme-toggle class="login-theme-switch"></app-theme-toggle>
+
     <div class="login-card">
 
-
         <div class="login-header">
-            <div class="logo-placeholder">
-                <!-- CampusCore logo will be placed here -->
-            </div>
 
-            <h1>CampusCore</h1>
+            <div class="login-brand">
+                <!-- Light Mode logo -->
+                <img src="/campuscore-logo-horizontal-light-approved.png" alt="CampusCore"
+                    class="login-brand-logo light-logo" />
+
+                <!-- Dark Mode logo -->
+                <img src="/campuscore-logo-horizontal-dark.png" alt="CampusCore" class="login-brand-logo dark-logo" />
+            </div>
 
             <p class="system-subtitle">
                 Campus Resource Reservation System
@@ -46,15 +53,15 @@
                 }
             </div>
 
-            <button type="submit" class="login-button">
-                Log In
-            </button>
-
             @if (loginError) {
-            <p class="error-message" role="alert">
+            <div class="login-error" role="alert">
                 {{ loginError }}
-            </p>
+            </div>
             }
+
+            <button type="submit" class="login-button" [disabled]="isLoading">
+                {{ isLoading ? 'Logging in...' : 'Log In' }}
+            </button>
 
         </form>
 
@@ -62,6 +69,25 @@
             Please contact your university administrator
             for account access.
         </p>
+
+        <!-- Public Privacy Notice -->
+        <div class="privacy-link-container">
+
+            <a routerLink="/privacy" class="privacy-link">
+
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"
+                    aria-hidden="true">
+
+                    <path
+                        d="M11,17h2V11H11v6Zm1.71-8.29Q13,8.42 13,8q0-0.43-0.29-0.71T12,7T11.29,7.29T11,8q0,0.42 0.29,0.71T12,9t0.71-0.29ZM12,22q-3.47-0.88-5.74-3.99T4,11.1V5l8-3l8,3v6.1q0,3.8-2.26,6.91T12,22Zm0-2.1q2.6-0.82 4.3-3.3T18,11.1V6.38L12,4.13L6,6.38V11.1q0,3.03 1.7,5.5T12,19.9ZM12,12Z" />
+
+                </svg>
+
+                <span>Privacy Notice</span>
+
+            </a>
+
+        </div>
 
     </div>
 </div>

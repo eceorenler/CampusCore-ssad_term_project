@@ -1,0 +1,88 @@
+<div class="admin-page">
+
+    <!-- Shared Admin Navigation -->
+    <app-admin-navbar></app-admin-navbar>
+
+    <main class="admin-content">
+
+        <!-- Back navigation -->
+        <a routerLink="/admin" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+        <!-- Page heading -->
+        <section class="page-heading">
+            <div>
+                <h1>Maintenance Closures</h1>
+                <p>Manage scheduled resource unavailability.</p>
+            </div>
+
+            <a routerLink="/admin/maintenance/new" class="add-button">
+                + Schedule Closure
+            </a>
+
+        </section>
+
+        <!-- Scheduled closures -->
+        <section class="closure-list">
+
+            @if (isLoading) {
+
+            <p role="status">Loading maintenance closures...</p>
+
+            } @else if (errorMessage) {
+
+            <div role="alert">
+                <p>{{ errorMessage }}</p>
+                <button type="button" (click)="loadClosures()">
+                    Try Again
+                </button>
+            </div>
+
+            } @else {
+
+            @for (closure of closures; track closure.id) {
+
+            <article class="closure-card">
+                <div class="closure-info">
+
+                    <h2>{{ closure.resourceName }}</h2>
+
+                    <p>Location: {{ closure.location }}</p>
+
+                    <p>
+                        Date:
+                        {{ closure.starts_at | date:'MMMM d, y':'+0300' }}
+                    </p>
+
+                    <p>
+                        Time:
+                        {{ closure.starts_at | date:'HH:mm':'+0300' }}
+                        &ndash;
+                        {{ closure.ends_at | date:'HH:mm':'+0300' }}
+                    </p>
+
+                    <p>Reason: {{ closure.reason || 'Not specified' }}</p>
+
+                </div>
+
+                <span class="status-badge">
+                    Scheduled
+                </span>
+            </article>
+
+            } @empty {
+
+            <p>No maintenance closures have been scheduled.</p>
+
+            }
+
+            }
+
+        </section>
+
+    </main>
+
+    <app-footer></app-footer>
+
+</div>

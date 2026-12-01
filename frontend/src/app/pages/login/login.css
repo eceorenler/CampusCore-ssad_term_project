@@ -28,17 +28,10 @@
     text-align: center;
 }
 
-.login-header h1 {
-    font-size: 36px;
-    font-weight: 700;
-    color: #1E3A5F;
-    margin: 0;
-}
-
 .system-subtitle {
     font-size: 14px;
     color: #64748B;
-    margin: 8px 0 36px;
+    margin: 8px 0 52px;
 }
 
 .login-header h2 {
@@ -51,7 +44,7 @@
 .welcome-subtitle {
     font-size: 15px;
     color: #64748B;
-    margin: 10px 0 40px;
+    margin: 10px 0 45px;
 }
 
 /* Login form */
@@ -93,13 +86,6 @@
     color: #94A3B8;
 }
 
-/* Forgot password */
-.forgot-password {
-    text-align: right;
-    color: #1E3A5F;
-    font-size: 14px;
-}
-
 /* Login button */
 .login-button {
     width: 100%;
@@ -135,65 +121,188 @@
     }
 }
 
-/* CampusCore logo area */
-.logo-placeholder {
-    width: 100px;
-    height: 100px;
-    border: 1px solid #E2E8F0;
-    border-radius: 10px;
-    background-color: #FFFFFF;
-    margin: 0 auto 20px;
-}
-
 .error-message {
     color: #DC2626;
     font-size: 12px;
     margin-top: 4px;
 }
 
-/* Prototype-only role preview section */
-.prototype-preview {
-    margin-top: 24px;
-    padding-top: 20px;
-    border-top: 1px solid #E2E8F0;
+/* Login authentication error */
+.login-error {
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    border: 1px solid #f1b6b6;
+    border-radius: 8px;
+    background-color: #fff1f1;
+    color: #b42318;
+    font-size: 13px;
+    line-height: 1.5;
 }
 
-.preview-title {
+.login-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* CampusCore theme integration */
+
+.login-page {
+    background-color: var(--cc-bg);
+}
+
+.login-card {
+    background-color: var(--cc-surface);
+    border-color: var(--cc-border);
+}
+
+.login-header h2,
+.form-group label {
+    color: var(--cc-text);
+}
+
+.system-subtitle,
+.welcome-subtitle,
+.account-info {
+    color: var(--cc-text-secondary);
+}
+
+.form-group input {
+    background-color: var(--cc-input);
+    color: var(--cc-text);
+    border-color: var(--cc-input-border);
+}
+
+.form-group input::placeholder {
+    color: var(--cc-placeholder);
+}
+
+.form-group input:focus {
+    border-color: var(--cc-brand-hover);
+}
+
+.login-button {
+    background-color: var(--cc-brand);
+    color: #FFFFFF;
+}
+
+.login-button:hover:not(:disabled) {
+    background-color: var(--cc-brand-hover);
+}
+
+.login-error {
+    background-color: var(--cc-error-bg);
+    border-color: var(--cc-error-border);
+    color: var(--cc-error-text);
+}
+
+/* Light / Dark Mode toggle */
+
+.login-page {
+    position: relative;
+}
+
+@media (max-width: 600px) {
+    .login-page {
+        padding-top: 80px;
+    }
+}
+
+/* =========================================
+   CampusCore Official Login Logo
+   ========================================= */
+
+.login-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 0 auto 20px;
+}
+
+.login-brand-logo {
+    display: block;
+    width: 100%;
+    max-width: 310px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Show the correct logo for each theme */
+.login-brand .light-logo {
+    display: block;
+}
+
+.login-brand .dark-logo {
+    display: none;
+}
+
+:host-context([data-theme="dark"]) .login-brand .light-logo {
+    display: none;
+}
+
+:host-context([data-theme="dark"]) .login-brand .dark-logo {
+    display: block;
+}
+
+/* Improve Dark Mode logo visibility */
+:host-context([data-theme="dark"]) .login-brand .dark-logo {
+    filter: brightness(1.15) contrast(1.05);
+}
+
+/* =========================================
+   Login - Shared Theme Toggle Position
+   ========================================= */
+
+.login-theme-switch {
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    z-index: 10;
+}
+
+@media (max-width: 600px) {
+    .login-theme-switch {
+        top: 20px;
+        right: 20px;
+    }
+}
+
+/* Privacy Notice link */
+.privacy-link-container {
+    margin-top: auto;
+    padding-top: 36px;
     text-align: center;
-    font-size: 14px;
-    color: #64748B;
-    margin: 0 0 18px;
 }
 
-.preview-buttons {
-    display: flex;
-    gap: 12px;
-}
-
-.preview-button {
-    display: flex;
+.privacy-link {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    text-decoration: none;
-    box-sizing: border-box;
-    flex: 1;
-    min-width: 0;
-    height: 44px;
-    border: 1px solid #CBD5E1;
-    border-radius: 8px;
-    background-color: #EFF6FF;
-    color: #1E3A5F;
-    font-size: 14px;
+    gap: 7px;
+
+    color: var(--cc-heading);
+    font-size: 13px;
     font-weight: 500;
-    cursor: pointer;
+    text-decoration: none;
 }
 
-.preview-button:hover {
-    background-color: #DBEAFE;
+.privacy-link svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
 }
 
-@media (max-width: 420px) {
-    .preview-buttons {
-        flex-direction: column;
-    }
+.privacy-link span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.privacy-link:hover {
+    color: var(--cc-brand-hover);
+}
+
+.privacy-link:focus-visible {
+    outline: 2px solid var(--cc-heading);
+    outline-offset: 4px;
+    border-radius: 4px;
 }

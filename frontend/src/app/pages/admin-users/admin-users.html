@@ -1,0 +1,288 @@
+<div class="admin-page">
+
+    <!-- Shared Admin Navigation -->
+    <app-admin-navbar></app-admin-navbar>
+
+    <main class="admin-content">
+
+        <a routerLink="/admin" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+        <!-- Page heading -->
+        <section class="page-heading">
+            <h1>User Role Management</h1>
+            <p>View registered users and manage their access roles.</p>
+        </section>
+
+        <!-- User filters -->
+        <form class="user-filters" (ngSubmit)="applyFilters()">
+
+            <div class="filter-group search-group">
+                <label for="user-search">Search Users</label>
+
+                <input id="user-search" name="search" type="search" placeholder="Search by name or email..."
+                    maxlength="100" [(ngModel)]="searchTerm" [disabled]="isLoading" />
+            </div>
+
+            <div class="filter-group">
+                <label for="role-filter">Role</label>
+
+                <select id="role-filter" name="role" [(ngModel)]="selectedRole" [disabled]="isLoading">
+
+                    <option value="ALL">All Roles</option>
+                    <option value="STUDENT">Student</option>
+                    <option value="STAFF">Staff</option>
+                    <option value="ADMIN">Administrator</option>
+
+                </select>
+            </div>
+
+            <div class="filter-actions">
+
+                <button type="submit" class="primary-button" [disabled]="isLoading || isUpdatingRole">
+                    Apply Filters
+                </button>
+
+                <button type="button" class="secondary-button" (click)="resetFilters()"
+                    [disabled]="isLoading || isUpdatingRole">
+                    Reset
+                </button>
+
+            </div>
+
+        </form>
+
+        <!-- Successful role change -->
+        @if (roleChangeMessage) {
+        <div class="success-feedback" role="status">
+            {{ roleChangeMessage }}
+        </div>
+        }
+
+        <!-- User list -->
+        <section class="users-section" aria-label="Registered users">
+
+            @if (isLoading) {
+
+            <div class="loading-state" role="status">
+                <div class="loading-spinner" aria-hidden="true"></div>
+                <p>Loading campus users...</p>
+            </div>
+
+            } @else if (errorMessage) {
+
+            <div class="error-state" role="alert">
+
+                <h2>Unable to Load Users</h2>
+
+                <p>{{ errorMessage }}</p>
+
+                <button type="button" class="secondary-button" (click)="loadUsers()">
+                    Try Again
+                </button>
+
+            </div>
+
+            } @else {
+
+            <table class="users-table">
+
+                <thead>
+                    <tr>
+                        <th scope="col">Full Name</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Current Role</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @for (user of users; track user.id) {
+
+                    <tr>
+
+                        <td class="user-name-cell">
+
+                            {{ user.full_name }}
+
+                            @if (isCurrentUser(user)) {
+                            <span class="current-user-label">
+                                You
+                            </span>
+                            }
+
+                        </td>
+
+                        <td>{{ user.email }}</td>
+
+                        <td>
+                            <span class="role-badge" [class.student]="user.role === 'STUDENT'"
+                                [class.staff]="user.role === 'STAFF'" [class.admin]="user.role === 'ADMIN'">
+
+                                {{ getRoleLabel(user.role) }}
+
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="status-badge" [class.active]="user.is_active"
+                                [class.inactive]="!user.is_active">
+
+                                {{ user.is_active ? 'Active' : 'Inactive' }}
+
+                            </span>
+                        </td>
+
+                        <td>
+                            <button type="button" class="secondary-button change-role-button"
+                                [disabled]="isUpdatingRole" [attr.aria-label]="'Change role for ' + user.full_name"
+                                (click)="openRoleDialog(user)">
+
+                                Change Role
+
+                            </button>
+                        </td>
+
+                    </tr>
+
+                    } @empty {
+
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            No users found.
+                        </td>
+                    </tr>
+
+                    }
+
+                </tbody>
+
+            </table>
+
+            }
+
+        </section>
+
+        <!-- User list pagination -->
+        @if (!isLoading && !errorMessage) {
+
+        <div class="pagination-container">
+
+            <p class="user-count">
+                {{ totalUsers }} users found
+            </p>
+
+            @if (totalPages > 1) {
+
+            <nav class="pagination" aria-label="User list pages">
+
+                <button type="button" class="secondary-button" [disabled]="currentPage === 1"
+                    (click)="changePage(currentPage - 1)">
+                    Previous
+                </button>
+
+                <span>
+                    Page {{ currentPage }} of {{ totalPages }}
+                </span>
+
+                <button type="button" class="secondary-button" [disabled]="currentPage === totalPages"
+                    (click)="changePage(currentPage + 1)">
+                    Next
+                </button>
+
+            </nav>
+
+            }
+
+        </div>
+
+        }
+
+    </main>
+
+    <!-- Role change confirmation dialog -->
+    <dialog #roleDialog class="role-dialog" aria-labelledby="role-dialog-title" aria-describedby="role-change-warning"
+        (cancel)="onDialogCancel($event)">
+
+        @if (selectedUser; as user) {
+
+        <button type="button" class="modal-close" aria-label="Close dialog" [disabled]="isUpdatingRole"
+            (click)="closeRoleDialog()">
+            &times;
+        </button>
+
+        <h2 id="role-dialog-title">Change User Role</h2>
+
+        <p class="selected-user-name">
+            {{ user.full_name }}
+        </p>
+
+        <p class="selected-user-email">
+            {{ user.email }}
+        </p>
+
+        <p>
+            Current role:
+            <strong>{{ getRoleLabel(user.role) }}</strong>
+        </p>
+
+        <div class="filter-group">
+
+            <label for="new-role">New Role</label>
+
+            <select id="new-role" name="newRole" [(ngModel)]="newRole" [disabled]="isUpdatingRole">
+
+                @for (role of roles; track role) {
+                <option [value]="role">
+                    {{ getRoleLabel(role) }}
+                </option>
+                }
+
+            </select>
+
+        </div>
+
+        <p id="role-change-warning" class="modal-warning">
+
+            Changing this role will revoke the user's existing
+            sessions. They will need to log in again.
+
+            @if (isCurrentUser(user)) {
+            <strong>
+                You will be redirected to Login after this change.
+            </strong>
+            }
+
+        </p>
+
+        @if (roleChangeError) {
+        <p class="error-feedback" role="alert">
+            {{ roleChangeError }}
+        </p>
+        }
+
+        <div class="modal-actions">
+
+            <button type="button" class="secondary-button" [disabled]="isUpdatingRole" (click)="closeRoleDialog()">
+                Cancel
+            </button>
+
+            <button type="button" class="primary-button" [disabled]="isUpdatingRole || newRole === user.role"
+                (click)="confirmRoleChange()">
+
+                {{ isUpdatingRole ? 'Updating Role...' : 'Confirm Change' }}
+
+            </button>
+
+        </div>
+
+        }
+
+    </dialog>
+
+    <app-footer></app-footer>
+
+</div>

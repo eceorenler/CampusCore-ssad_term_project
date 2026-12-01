@@ -1,0 +1,454 @@
+/* Main page */
+.staff-page {
+    min-height: 100vh;
+    background-color: #F5F7FB;
+    font-family: Inter, Arial, sans-serif;
+}
+
+/* Navigation bar */
+.navbar {
+    height: 80px;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 80px;
+    box-sizing: border-box;
+}
+
+.logo {
+    color: #1E3A5F;
+    font-size: 26px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.nav-links span {
+    color: #64748B;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.nav-links .active {
+    color: #1E3A5F;
+    font-weight: 600;
+}
+
+/* Main content */
+.staff-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 50px 24px;
+}
+
+/* Page heading */
+.page-heading {
+    margin-bottom: 32px;
+}
+
+.page-heading h1 {
+    color: #1E293B;
+    font-size: 36px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.page-heading p {
+    color: #64748B;
+    font-size: 16px;
+    margin-top: 12px;
+}
+
+/* White verification card */
+.verification-card {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 36px;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+/* QR scanner placeholder */
+.scanner-placeholder {
+    padding: 45px 24px;
+    margin-bottom: 32px;
+    background-color: #F8FAFC;
+    border: 2px dashed #CBD5E1;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.scanner-icon {
+    display: block;
+    color: #1E3A5F;
+    font-size: 54px;
+    margin-bottom: 18px;
+}
+
+.scanner-placeholder h2 {
+    color: #1E293B;
+    font-size: 22px;
+    margin: 0 0 10px;
+}
+
+.scanner-placeholder p {
+    color: #64748B;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* QR token input */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    color: #1E293B;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.form-group input {
+    height: 48px;
+    width: 100%;
+    padding: 0 14px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #1E293B;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    outline: 2px solid #93B4D8;
+    outline-offset: 1px;
+}
+
+/* Verification button */
+.verify-button {
+    width: 100%;
+    height: 48px;
+    background-color: #1E3A5F;
+    border: none;
+    border-radius: 8px;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.verify-button:disabled {
+    background-color: #94A3B8;
+    cursor: not-allowed;
+}
+
+/* Backend integration note */
+.integration-note {
+    color: #64748B;
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.6;
+    margin: 20px 0 0;
+}
+
+/* Responsive layout */
+@media (max-width: 700px) {
+    .navbar {
+        height: auto;
+        padding: 20px;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .nav-links {
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .staff-content {
+        padding: 30px 16px;
+    }
+
+    .page-heading h1 {
+        font-size: 28px;
+    }
+
+    .verification-card {
+        padding: 24px 18px;
+    }
+
+    .scanner-placeholder {
+        padding: 32px 16px;
+    }
+}
+
+/* Verification result messages */
+.verification-result {
+    margin-top: 24px;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.verification-result h2 {
+    margin: 0 0 10px;
+    font-size: 20px;
+}
+
+.verification-result p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Successful verification */
+.verification-result.success {
+    background-color: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    color: #166534;
+}
+
+/* Failed verification */
+.verification-result.error {
+    background-color: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #991B1B;
+}
+
+/* Disabled QR verification field */
+.form-group input:disabled {
+    background-color: #F1F5F9;
+    border-color: #CBD5E1;
+    color: #64748B;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.form-group input:disabled::placeholder {
+    color: #64748B;
+}
+
+.qr-token-help {
+    display: block;
+    margin-top: 8px;
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.verify-button:disabled {
+    background-color: #94A3B8;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Staff logout button */
+.logout-button {
+    background: transparent;
+    color: inherit;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.logout-button:hover:not(:disabled) {
+    opacity: 0.75;
+}
+
+.logout-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Logout error message */
+.logout-error {
+    color: #b42318;
+    padding: 12px 24px;
+    margin: 0;
+}
+
+/* =========================================
+   CampusCore Staff Check-in Theme
+   ========================================= */
+
+/* Main page */
+.staff-page {
+    background-color: var(--cc-bg);
+    color: var(--cc-text);
+}
+
+/* Page heading */
+.page-heading h1 {
+    color: var(--cc-text);
+}
+
+.page-heading p {
+    color: var(--cc-text-secondary);
+}
+
+/* Main verification card */
+.verification-card {
+    background-color: var(--cc-surface);
+    border-color: var(--cc-border);
+}
+
+/* Scanner area */
+.scanner-placeholder {
+    background-color: var(--cc-input);
+    border-color: var(--cc-input-border);
+}
+
+.scanner-placeholder h2 {
+    color: var(--cc-text);
+}
+
+.scanner-placeholder p {
+    color: var(--cc-text-secondary);
+}
+
+.scanner-icon {
+    color: var(--cc-heading);
+}
+
+/* Camera scanner */
+.scanner-placeholder zxing-scanner {
+    display: block;
+    width: 100%;
+    max-width: 460px;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: #14171B;
+}
+
+/* QR token and resource selection */
+.form-group label {
+    color: var(--cc-text);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    border: 1px solid var(--cc-input-border);
+    border-radius: 8px;
+    background-color: var(--cc-input);
+    color: var(--cc-text);
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.form-group input::placeholder {
+    color: var(--cc-placeholder);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: 2px solid var(--cc-brand-hover);
+    outline-offset: 1px;
+}
+
+/* Disabled fields */
+.form-group input:disabled,
+.form-group select:disabled {
+    background-color: var(--cc-input);
+    border-color: var(--cc-border);
+    color: var(--cc-text-secondary);
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.form-group input:disabled::placeholder {
+    color: var(--cc-placeholder);
+}
+
+/* Helper text */
+.qr-token-help,
+.form-group small,
+.integration-note {
+    color: var(--cc-text-secondary);
+}
+
+/* Verification button */
+.verify-button {
+    background-color: var(--cc-brand);
+    color: #FFFFFF;
+    cursor: pointer;
+}
+
+.verify-button:hover:not(:disabled) {
+    background-color: var(--cc-brand-hover);
+}
+
+.verify-button:disabled {
+    background-color: var(--cc-brand);
+    color: #FFFFFF;
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Verification feedback */
+.verification-result.success {
+    background-color: #F0FDF4;
+    border-color: #BBF7D0;
+    color: #166534;
+}
+
+.verification-result.error {
+    background-color: var(--cc-error-bg);
+    border-color: var(--cc-error-border);
+    color: var(--cc-error-text);
+}
+
+/* Focus visibility */
+.verify-button:focus-visible {
+    outline: 2px solid var(--cc-heading);
+    outline-offset: 3px;
+}
+
+/* Dark Mode successful verification */
+:host-context([data-theme="dark"]) .verification-result.success {
+    background-color: #263D35;
+    border-color: #3F6654;
+    color: #A7D3B7;
+}
+
+/* =========================================
+   Staff Check-in - Footer Layout
+   ========================================= */
+
+.staff-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.staff-content {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 900px;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.staff-page>app-footer {
+    flex-shrink: 0;
+}

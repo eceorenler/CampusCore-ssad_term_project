@@ -2,6 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Auth } from './core/services/auth';
+import { ThemeService } from './core/services/theme';
 
 @Component({
   selector: 'app-root',
@@ -12,6 +13,7 @@ import { Auth } from './core/services/auth';
 export class App implements OnInit {
 
   private auth = inject(Auth);
+  private readonly themeService = inject(ThemeService);
 
   ngOnInit(): void {
 

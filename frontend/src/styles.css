@@ -1,1 +1,137 @@
-/* You can add global styles to this file, and also import other style files */
+/* CampusCore Global Theme System */
+
+/* Default Light Mode */
+:root {
+    color-scheme: light;
+    --cc-heading: #1E3A5F;
+    --cc-bg: #F5F7FB;
+    --cc-surface: #FFFFFF;
+    --cc-input: #FFFFFF;
+
+    --cc-text: #1E293B;
+    --cc-text-secondary: #64748B;
+    --cc-placeholder: #94A3B8;
+
+    --cc-brand: #1E3A5F;
+    --cc-brand-hover: #294F7D;
+
+    --cc-border: #E2E8F0;
+    --cc-input-border: #CBD5E1;
+
+    --cc-error-bg: #FFF1F1;
+    --cc-error-border: #F1B6B6;
+    --cc-error-text: #B42318;
+}
+
+/* CampusCore Charcoal Navy Dark Mode */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --cc-heading: #D5DFEA;
+    --cc-bg: #1C1F23;
+    --cc-surface: #262B30;
+    --cc-input: #2B3036;
+
+    --cc-text: #E4E6E9;
+    --cc-text-secondary: #A5ACB5;
+    --cc-placeholder: #929CA8;
+
+    --cc-brand: #465A73;
+    --cc-brand-hover: #58718F;
+
+    --cc-border: #3A4149;
+    --cc-input-border: #434951;
+
+    --cc-error-bg: #402A2D;
+    --cc-error-border: #815056;
+    --cc-error-text: #FFC5C5;
+}
+
+/* Basic browser defaults */
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+}
+
+/* Admin Resource Management - Dark Mode */
+
+:root[data-theme="dark"] .status-badge.active {
+    background-color: #263D35;
+    color: #A7D3B7;
+}
+
+:root[data-theme="dark"] .status-badge.inactive {
+    background-color: #373D44;
+    color: #BBC3CC;
+}
+
+:root[data-theme="dark"] .deactivate-modal .modal-warning {
+    background-color: #443A29;
+    color: #E8C994;
+}
+
+:root[data-theme="dark"] .deactivate-modal .modal-warning * {
+    color: #E8C994;
+}
+
+/* Admin Maintenance - Dark Mode scheduled status */
+
+:root[data-theme="dark"] app-admin-maintenance .status-badge {
+    background-color: #443A29;
+    color: #E8C994;
+
+    --cc-warning-bg: #443A29;
+    --cc-warning-border: #66543B;
+    --cc-warning-text: #E8C994;
+}
+
+/* Admin Reservations - Dark Mode statuses */
+
+:root[data-theme="dark"] app-admin-reservations .status-badge.confirmed {
+    background-color: #263D35;
+    color: #A7D3B7;
+}
+
+:root[data-theme="dark"] app-admin-reservations .status-badge.checked-in {
+    background-color: #293A4D;
+    color: #AFCDE9;
+}
+
+:root[data-theme="dark"] app-admin-reservations .status-badge.cancelled {
+    background-color: #453135;
+    color: #E8B6BC;
+}
+
+:root[data-theme="dark"] app-admin-reservations .status-badge.no-show {
+    background-color: #443A29;
+    color: #E8C994;
+}
+
+/* Consistent calendar and clock icons in Chrome Dark Mode */
+:root[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator,
+:root[data-theme="dark"] input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: brightness(0) invert(0.8) !important;
+    opacity: 1;
+    cursor: pointer;
+}
+
+/* My Reservations - Dark Mode status badges */
+:root[data-theme="dark"] app-my-reservations .status-badge.confirmed {
+    background-color: #263D35;
+    color: #A7D3B7;
+}
+
+:root[data-theme="dark"] app-my-reservations .status-badge.completed {
+    background-color: #293A4D;
+    color: #AFCDE9;
+}
+
+:root[data-theme="dark"] app-my-reservations .status-badge.cancelled {
+    background-color: #453135;
+    color: #E8B6BC;
+}
+
+:root[data-theme="dark"] app-my-reservations .status-badge.no-show {
+    background-color: #443A29;
+    color: #E8C994;
+}

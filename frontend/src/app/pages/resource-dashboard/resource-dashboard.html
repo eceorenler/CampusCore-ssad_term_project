@@ -23,6 +23,7 @@
                 [attr.aria-pressed]="selectedCategory === category" (click)="selectCategory(category)">
                 {{ category === 'Study Room' ? 'Study Rooms' :
                 category === 'Laboratory' ? 'Laboratories' :
+                category === 'Meeting Room' ? 'Meeting Rooms' :
                 category }}
             </button>
 
@@ -65,7 +66,7 @@
             @else {
 
             @for (
-            resource of filteredResources;
+            resource of paginatedResources;
             track resource.id
             ) {
 
@@ -105,7 +106,7 @@
             <div class="resources-empty-state" role="status">
 
                 <div class="empty-icon" aria-hidden="true">
-                    ⌕
+                    &#8981;
                 </div>
 
                 <h2>No Resources Found</h2>
@@ -113,15 +114,13 @@
                 @if (resources.length === 0) {
 
                 <p>
-                    No campus resources are available
-                    at the moment.
+                    No campus resources are available at the moment.
                 </p>
 
                 } @else {
 
                 <p>
-                    No resources are available
-                    in this category.
+                    No resources are available in this category.
                 </p>
 
                 }
@@ -134,6 +133,33 @@
 
         </section>
 
+        <!-- Resource pagination -->
+        @if (!isLoading && !errorMessage && totalPages > 1) {
+
+        <nav class="resource-pagination" aria-label="Resource pages">
+
+            <button type="button" class="pagination-button" [disabled]="currentPage === 1"
+                (click)="changePage(currentPage - 1)">
+                Previous
+            </button>
+
+            @for (page of pageNumbers; track page) {
+            <button type="button" class="pagination-button" [class.active]="currentPage === page"
+                [attr.aria-current]="currentPage === page ? 'page' : null" (click)="changePage(page)">
+                {{ page }}
+            </button>
+            }
+
+            <button type="button" class="pagination-button" [disabled]="currentPage === totalPages"
+                (click)="changePage(currentPage + 1)">
+                Next
+            </button>
+
+        </nav>
+
+        }
     </main>
+
+    <app-footer></app-footer>
 
 </div>

@@ -1,13 +1,15 @@
 import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Auth } from '../../core/services/auth';
+import { ThemeService } from '../../core/services/theme';
+import { ThemeToggle } from '../../shared/theme-toggle/theme-toggle';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, ThemeToggle, RouterLink],
   templateUrl: './login.html',
   styleUrl: './login.css'
 })
@@ -18,6 +20,11 @@ export class Login {
   private router = inject(Router);
   private cdr = inject(ChangeDetectorRef);
 
+  readonly themeService = inject(ThemeService);
+
+  toggleTheme(): void {
+    this.themeService.toggleTheme();
+  }
   // Login form
   loginForm = this.fb.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
@@ -42,37 +49,25 @@ export class Login {
       next: (response) => {
         this.isLoading = false;
 
+        this.cdr.markForCheck();
+
         // Navigate according to the authenticated user's role.
         switch (response.role) {
-          case 'STUDENT':
-          case 'STAFF':
-            this.router.navigate(['/resources']);
+          case 'ADMIN':
+            this.router.navigate(['/admin']);
             break;
 
-          case 'ADMIN':
-            // Admin management is not available in Iteration 1.
-            // End the authenticated session safely.
-            this.auth.logout().subscribe({
-              next: () => {
-                this.loginError =
-                  'Admin features will be available in Iteration 2.';
-                this.cdr.markForCheck();
-              },
-              error: () => {
-                this.loginError =
-                  'Admin access is not available in this version. ' +
-                  'Your session could not be closed. Please try again later.';
-                this.cdr.markForCheck();
-              }
-            });
+          case 'STAFF':
+            this.router.navigate(['/staff/check-in']);
+            break;
+
+          case 'STUDENT':
+            this.router.navigate(['/resources']);
             break;
 
           default:
             this.loginError = 'Your account has an unsupported role.';
         }
-
-        this.cdr.markForCheck();
-
       },
 
       error: (error: HttpErrorResponse) => {
@@ -86,12 +81,10 @@ export class Login {
         } else if (error.status === 429) {
           this.loginError = 'Too many login attempts. Please try again later.';
         } else {
-          this.loginError =
-            error.error?.error?.message || 'Login failed. Please try again.';
+          this.loginError = 'Login failed. Please try again.';
         }
 
         this.cdr.markForCheck();
-
       }
     });
   }

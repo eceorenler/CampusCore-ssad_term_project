@@ -1,0 +1,123 @@
+<div class="admin-page">
+
+    <!-- Shared Admin Navigation -->
+    <app-admin-navbar></app-admin-navbar>
+
+    <main class="admin-content">
+
+        <!-- Page heading -->
+        <section class="page-heading">
+            <h1>Admin Dashboard</h1>
+            <p>
+                Manage campus resources and monitor reservations.
+            </p>
+        </section>
+
+        <!-- Dashboard statistics -->
+        @if (isLoading) {
+
+        <p role="status">Loading dashboard statistics...</p>
+
+        } @else if (errorMessage) {
+
+        <div role="alert">
+            <p>{{ errorMessage }}</p>
+            <button type="button" (click)="loadUsage()">
+                Try Again
+            </button>
+        </div>
+
+        } @else if (usage) {
+
+        <section class="stats-grid" aria-label="Dashboard statistics">
+
+            <article class="stat-card">
+                <h2>Total Resources</h2>
+                <p class="stat-number">{{ usage.total_resources }}</p>
+            </article>
+
+            <article class="stat-card">
+                <h2>Total Reservations</h2>
+                <p class="stat-number">{{ usage.total_reservations }}</p>
+            </article>
+
+            <article class="stat-card">
+                <h2>Checked-in</h2>
+                <p class="stat-number">{{ usage.checked_in }}</p>
+            </article>
+
+            <article class="stat-card">
+                <h2>Cancelled</h2>
+                <p class="stat-number">{{ usage.cancelled }}</p>
+            </article>
+
+            <article class="stat-card">
+                <h2>No-Shows</h2>
+                <p class="stat-number">{{ usage.no_show }}</p>
+            </article>
+
+        </section>
+
+        }
+
+        <!-- Management navigation -->
+        <section class="management-section">
+            <h2>Management</h2>
+
+            <div class="management-grid">
+
+                <article class="management-card">
+                    <h3>Resource Management</h3>
+                    <p>
+                        Add, edit, and deactivate campus resources.
+                    </p>
+
+                    <a routerLink="/admin/resources" class="management-link">
+                        Manage Resources
+                    </a>
+                </article>
+
+                <article class="management-card">
+                    <h3>Maintenance Closures</h3>
+                    <p>
+                        Schedule resource closures and manage availability.
+                    </p>
+
+                    <a routerLink="/admin/maintenance" class="management-link">
+                        Manage Closures
+                    </a>
+                </article>
+
+                <article class="management-card">
+                    <h3>Reservation Records</h3>
+                    <p>
+                        View and monitor campus reservations.
+                    </p>
+
+                    <a routerLink="/admin/reservations" class="management-link">
+                        View Reservation Records
+                    </a>
+                </article>
+            </div>
+
+            <article class="management-card">
+
+                <h3>User Role Management</h3>
+
+                <p>
+                    View registered users and manage their access roles.
+                </p>
+
+                <a routerLink="/admin/users" class="management-link">
+                    Manage Users
+                </a>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <app-footer></app-footer>
+
+</div>

@@ -4,17 +4,17 @@ import { ResourceService } from '../../core/services/resource';
 import { Resource } from '../../models/resource.model';
 import { Auth } from '../../core/services/auth';
 import { StudentNavbar } from '../../shared/student-navbar/student-navbar';
+import { Footer } from '../../shared/footer/footer';
 
 @Component({
   selector: 'app-resource-dashboard',
-  imports: [RouterLink, StudentNavbar],
+  imports: [RouterLink, StudentNavbar, Footer],
   templateUrl: './resource-dashboard.html',
   styleUrl: './resource-dashboard.css'
 })
 export class ResourceDashboard implements OnInit {
 
   // Indicates whether resources are currently loading.
-  // Will be connected to the real API later.
   isLoading = false;
 
   // Stores a resource loading error.
@@ -38,12 +38,12 @@ export class ResourceDashboard implements OnInit {
     this.isLoading = true;
     this.errorMessage = '';
 
-    this.resourceService.getResourcesFromApi().subscribe({
+    this.resourceService.getAllResourcesFromApi().subscribe({
 
       next: (response) => {
 
         // Convert backend resources to our frontend model.
-        this.resources = response.items.map(resource => ({
+        this.resources = response.map(resource => ({
           id: resource.id,
           name: resource.name,
           type:
@@ -60,6 +60,7 @@ export class ResourceDashboard implements OnInit {
         }));
 
         this.isLoading = false;
+        this.currentPage = 1;
 
         // Notify Angular that the API data is ready.
         this.cdr.markForCheck();
@@ -122,16 +123,57 @@ export class ResourceDashboard implements OnInit {
 
   selectedCategory = 'All';
 
-  // Update the selected category.
+  // Pagination settings
+  readonly pageSize = 9;
+  currentPage = 1;
+
+  // Change category and return to the first page.
   selectCategory(category: string): void {
     this.selectedCategory = category;
+    this.currentPage = 1;
   }
 
-  // Filter resources by category only.
+  // Filter resources by selected category.
   get filteredResources(): Resource[] {
-    return this.resources.filter(resource =>
-      this.selectedCategory === 'All' ||
-      resource.type === this.selectedCategory
+    if (this.selectedCategory === 'All') {
+      return this.resources;
+    }
+
+    return this.resources.filter(
+      resource => resource.type === this.selectedCategory
     );
   }
+
+  // Total number of pages.
+  get totalPages(): number {
+    return Math.ceil(this.filteredResources.length / this.pageSize);
+  }
+
+  // Resources displayed on the current page.
+  get paginatedResources(): Resource[] {
+    const start = (this.currentPage - 1) * this.pageSize;
+
+    return this.filteredResources.slice(
+      start,
+      start + this.pageSize
+    );
+  }
+
+  // Page numbers.
+  get pageNumbers(): number[] {
+    return Array.from(
+      { length: this.totalPages },
+      (_, index) => index + 1
+    );
+  }
+
+  // Change the current page.
+  changePage(page: number): void {
+    if (page < 1 || page > this.totalPages) {
+      return;
+    }
+
+    this.currentPage = page;
+  }
+
 }

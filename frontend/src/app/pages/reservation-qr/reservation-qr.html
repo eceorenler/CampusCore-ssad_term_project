@@ -1,0 +1,127 @@
+<div class="qr-page">
+
+    <!-- Shared Student Navigation -->
+    <app-student-navbar></app-student-navbar>
+
+    <main class="qr-content">
+
+        <!-- Back navigation -->
+        <a routerLink="/my-reservations" class="back-link">
+            &larr; Back to My Reservations
+        </a>
+
+        <section class="qr-card">
+
+            <h1>Reservation QR Code</h1>
+
+            <!-- Loading state -->
+            @if (isLoading) {
+
+            <p class="qr-instructions" role="status">
+                Loading your reservation and QR code...
+            </p>
+
+            <!-- Error state -->
+            } @else if (errorMessage) {
+
+            <div class="reservation-details" role="alert">
+                <h2>Unable to Load QR Code</h2>
+                <p>{{ errorMessage }}</p>
+            </div>
+
+            <!-- Confirmed reservation -->
+            } @else if (reservation && reservation.status === 'CONFIRMED') {
+
+            <p class="qr-instructions">
+                Present your QR code to authorized staff
+                for check-in.
+            </p>
+
+            @if (qrPayload) {
+            <div class="qr-placeholder">
+                <qrcode [qrdata]="qrPayload" [width]="240" errorCorrectionLevel="M"
+                    ariaLabel="Reservation check-in QR code">
+                </qrcode>
+            </div>
+            } @else {
+            <div class="qr-placeholder">
+                <p>QR code unavailable.</p>
+            </div>
+            }
+
+            <p class="qr-note">
+                Show this QR code to authorized staff for check-in.
+                Do not share it with others.
+            </p>
+
+            <div class="reservation-details">
+
+                <h2>Reservation #{{ reservation.id }}</h2>
+
+                <p>Resource ID: {{ reservation.resource_id }}</p>
+
+                <p>
+                    Date:
+                    {{ reservation.start_time | date:'yyyy-MM-dd':'+0300' }}
+                </p>
+
+                <p>
+                    Time:
+                    {{ reservation.start_time | date:'HH:mm':'+0300' }}
+                    &ndash;
+                    {{ reservation.end_time | date:'HH:mm':'+0300' }}
+                </p>
+
+                <span class="status-badge">Confirmed</span>
+
+            </div>
+
+            <!-- Other reservation statuses -->
+            } @else {
+
+            <div class="reservation-details">
+
+                <h2>QR Code Unavailable</h2>
+
+                @if (!reservation) {
+
+                <p>Reservation not found.</p>
+
+                } @else if (reservation.status === 'CANCELLED') {
+
+                <p>
+                    This reservation has been cancelled.
+                    A QR code is no longer available.
+                </p>
+
+                } @else if (reservation.status === 'CHECKED_IN') {
+
+                <p>
+                    This reservation has already been checked in.
+                </p>
+
+                } @else if (reservation.status === 'NO_SHOW') {
+
+                <p>
+                    This reservation was marked as a no-show.
+                </p>
+
+                } @else {
+
+                <p>
+                    This reservation is not eligible for check-in.
+                </p>
+
+                }
+
+            </div>
+
+            }
+
+        </section>
+
+    </main>
+
+    <app-footer></app-footer>
+
+</div>

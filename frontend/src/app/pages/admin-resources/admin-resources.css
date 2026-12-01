@@ -1,0 +1,501 @@
+/* Main page */
+.admin-page {
+    min-height: 100vh;
+    background-color: #F5F7FB;
+    font-family: Inter, Arial, sans-serif;
+}
+
+.logo {
+    color: #1E3A5F;
+    font-size: 26px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.nav-links a,
+.nav-links span {
+    color: #64748B;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+.nav-links a.active {
+    color: #1E3A5F;
+    font-weight: 600;
+}
+
+/* Main content */
+.admin-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: #1E3A5F;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* Page heading */
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.page-heading h1 {
+    color: #1E293B;
+    font-size: 36px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.page-heading p {
+    color: #64748B;
+    font-size: 16px;
+    margin-top: 12px;
+}
+
+/* Add Resource button */
+.add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-sizing: border-box;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 8px;
+    background-color: #1E3A5F;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.add-button:disabled {
+    background-color: #94A3B8;
+    cursor: not-allowed;
+}
+
+/* Resource table container */
+.resource-section {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+/* Resource table */
+.resource-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 800px;
+}
+
+.resource-table th {
+    padding: 20px;
+    background-color: #F8FAFC;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.resource-table td {
+    padding: 20px;
+    color: #334155;
+    font-size: 14px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.resource-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.resource-table tbody tr:hover {
+    background-color: #F8FAFC;
+}
+
+/* Resource status */
+.status-badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-badge.active {
+    background-color: #DCFCE7;
+    color: #166534;
+}
+
+.status-badge.inactive {
+    background-color: #F1F5F9;
+    color: #64748B;
+}
+
+/* Management actions */
+.action-cell {
+    white-space: nowrap;
+}
+
+.action-cell button {
+    padding: 8px 12px;
+    margin-right: 8px;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    color: #1E3A5F;
+    font-size: 13px;
+}
+
+.action-cell button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.action-cell button:not(:disabled) {
+    cursor: pointer;
+}
+
+.action-cell button:not(:disabled):hover {
+    background-color: #EFF6FF;
+}
+
+/* Development note */
+.demo-note {
+    margin-top: 24px;
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Responsive design */
+@media (max-width: 900px) {
+
+    .page-heading h1 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .admin-content {
+        padding: 24px 16px;
+    }
+
+    .page-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .page-heading h1 {
+        font-size: 27px;
+    }
+
+    .add-button {
+        width: 100%;
+    }
+}
+
+/* Edit Resource links */
+.edit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    margin-right: 8px;
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    color: #1E3A5F;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.edit-button:hover {
+    background-color: #EFF6FF;
+}
+
+/* Dark background behind the modal */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+/* Centered modal */
+.deactivate-modal {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    padding: 36px;
+    background-color: #FFFFFF;
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+    box-sizing: border-box;
+}
+
+.deactivate-modal h2 {
+    margin: 0 30px 18px 0;
+    color: #1E293B;
+    font-size: 24px;
+}
+
+.deactivate-modal p {
+    color: #475569;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Close button */
+.modal-close {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    border: none;
+    background: transparent;
+    color: #64748B;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* Warning message */
+.modal-warning {
+    padding: 14px 16px;
+    background-color: #FEF3C7;
+    border-radius: 8px;
+    margin: 20px 0 28px;
+}
+
+/* Modal buttons */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.keep-button,
+.confirm-deactivate-button {
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.keep-button {
+    background-color: #FFFFFF;
+    color: #1E3A5F;
+    border: 1px solid #CBD5E1;
+}
+
+.confirm-deactivate-button {
+    background-color: #DC2626;
+    color: #FFFFFF;
+    border: 1px solid #DC2626;
+}
+
+.confirm-deactivate-button:hover {
+    background-color: #B91C1C;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .deactivate-modal {
+        padding: 28px 22px;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+
+    .keep-button,
+    .confirm-deactivate-button {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   CampusCore Resource Management Theme
+   ========================================= */
+
+/* Main page */
+.admin-page {
+    background-color: var(--cc-bg);
+    color: var(--cc-text);
+}
+
+/* Heading and navigation */
+.back-link {
+    color: var(--cc-heading);
+}
+
+.page-heading h1 {
+    color: var(--cc-text);
+}
+
+.page-heading p {
+    color: var(--cc-text-secondary);
+}
+
+/* Add resource button */
+.add-button {
+    background-color: var(--cc-brand);
+    color: #FFFFFF;
+}
+
+.add-button:hover {
+    background-color: var(--cc-brand-hover);
+}
+
+/* Resource table container */
+.resource-section {
+    background-color: var(--cc-surface);
+    border-color: var(--cc-border);
+}
+
+/* Resource table */
+.resource-table th {
+    background-color: var(--cc-input);
+    color: var(--cc-text-secondary);
+    border-bottom-color: var(--cc-border);
+}
+
+.resource-table td {
+    color: var(--cc-text);
+    border-bottom-color: var(--cc-border);
+}
+
+.resource-table tbody tr:hover {
+    background-color: var(--cc-input);
+}
+
+/* Edit and Deactivate buttons */
+.edit-button,
+.action-cell button {
+    background-color: var(--cc-surface);
+    border-color: var(--cc-input-border);
+    color: var(--cc-heading);
+}
+
+.edit-button:hover,
+.action-cell button:not(:disabled):hover {
+    background-color: var(--cc-input);
+}
+
+/* Deactivation messages */
+.deactivation-feedback {
+    color: var(--cc-text);
+}
+
+/* Confirmation modal */
+.deactivate-modal {
+    background-color: var(--cc-surface);
+    border: 1px solid var(--cc-border);
+}
+
+.deactivate-modal h2 {
+    color: var(--cc-text);
+}
+
+.deactivate-modal p {
+    color: var(--cc-text-secondary);
+}
+
+.deactivate-modal .modal-warning {
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+
+.deactivate-modal .modal-warning,
+.deactivate-modal .modal-warning * {
+    color: #92400E;
+}
+
+/* Close and confirmation buttons */
+.modal-close {
+    color: var(--cc-text-secondary);
+}
+
+.keep-button {
+    background-color: var(--cc-input);
+    color: var(--cc-text);
+    border-color: var(--cc-input-border);
+}
+
+.confirm-deactivate-button {
+    background-color: #DC2626;
+    color: #FFFFFF;
+}
+
+/* Loading and error messages */
+.resource-section [role="status"] {
+    color: var(--cc-text-secondary);
+}
+
+.resource-section [role="alert"] {
+    color: var(--cc-error-text);
+}
+
+/* Focus indicators */
+.back-link:focus-visible,
+.add-button:focus-visible,
+.edit-button:focus-visible,
+.action-cell button:focus-visible,
+.modal-close:focus-visible,
+.keep-button:focus-visible,
+.confirm-deactivate-button:focus-visible {
+    outline: 2px solid var(--cc-heading);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   Admin Resources - Footer Layout
+   ========================================= */
+
+.admin-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.admin-content {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.admin-page>app-footer {
+    flex-shrink: 0;
+}

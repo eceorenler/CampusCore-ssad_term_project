@@ -1,0 +1,309 @@
+/* Main page */
+.admin-page {
+    min-height: 100vh;
+    background-color: #F5F7FB;
+    font-family: Inter, Arial, sans-serif;
+}
+
+/* Navigation bar */
+.navbar {
+    height: 80px;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 80px;
+    box-sizing: border-box;
+}
+
+.logo {
+    color: #1E3A5F;
+    font-size: 26px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.nav-links a,
+.nav-links span {
+    color: #64748B;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+.nav-links a.active {
+    color: #1E3A5F;
+    font-weight: 600;
+}
+
+/* Main content */
+.admin-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: #1E3A5F;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* Page heading */
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.page-heading h1 {
+    color: #1E293B;
+    font-size: 36px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.page-heading p {
+    color: #64748B;
+    font-size: 16px;
+    margin-top: 12px;
+}
+
+/* Schedule Closure button */
+.add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-sizing: border-box;
+    cursor: pointer;
+    padding: 14px 22px;
+    background-color: #1E3A5F;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.add-button:disabled {
+    background-color: #94A3B8;
+    cursor: not-allowed;
+}
+
+/* Closure cards */
+.closure-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.closure-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 28px;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+}
+
+.closure-info h2 {
+    color: #1E293B;
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 16px;
+}
+
+.closure-info p {
+    color: #64748B;
+    font-size: 15px;
+    margin: 10px 0;
+}
+
+/* Scheduled status */
+.status-badge {
+    display: inline-block;
+    padding: 8px 14px;
+    background-color: #FEF3C7;
+    color: #92400E;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Sample data note */
+.demo-note {
+    margin-top: 28px;
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Tablet layout */
+@media (max-width: 900px) {
+    .navbar {
+        padding: 0 30px;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .navbar {
+        height: auto;
+        padding: 20px;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .nav-links {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .admin-content {
+        padding: 24px 16px;
+    }
+
+    .page-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .page-heading h1 {
+        font-size: 28px;
+    }
+
+    .add-button {
+        width: 100%;
+    }
+
+    .closure-card {
+        flex-direction: column;
+        padding: 22px;
+    }
+}
+
+/* Active admin navigation */
+.nav-links a.active {
+    color: #1E3A5F;
+    font-weight: 600;
+}
+
+/* =========================================
+   CampusCore Maintenance Closures Theme
+   ========================================= */
+
+/* Main page */
+.admin-page {
+    background-color: var(--cc-bg);
+    color: var(--cc-text);
+}
+
+/* Back navigation */
+.back-link {
+    color: var(--cc-heading);
+}
+
+/* Page heading */
+.page-heading h1 {
+    color: var(--cc-text);
+}
+
+.page-heading p {
+    color: var(--cc-text-secondary);
+}
+
+/* Schedule Closure button */
+.add-button {
+    background-color: var(--cc-brand);
+    color: #FFFFFF;
+}
+
+.add-button:hover {
+    background-color: var(--cc-brand-hover);
+}
+
+/* Closure cards */
+.closure-card {
+    background-color: var(--cc-surface);
+    border-color: var(--cc-border);
+}
+
+.closure-info h2 {
+    color: var(--cc-text);
+}
+
+.closure-info p {
+    color: var(--cc-text-secondary);
+}
+
+/* Loading and empty states */
+.closure-list {
+    color: var(--cc-text-secondary);
+}
+
+/* Error messages */
+.closure-list [role="alert"] {
+    color: var(--cc-error-text);
+}
+
+.closure-list [role="alert"] button {
+    padding: 10px 16px;
+    border: 1px solid var(--cc-input-border);
+    border-radius: 8px;
+    background-color: var(--cc-input);
+    color: var(--cc-text);
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Keyboard focus */
+.back-link:focus-visible,
+.add-button:focus-visible,
+.closure-list button:focus-visible {
+    outline: 2px solid var(--cc-heading);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   Admin Maintenance - Footer Layout
+   ========================================= */
+
+.admin-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.admin-content {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 1100px;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.admin-page>app-footer {
+    flex-shrink: 0;
+}

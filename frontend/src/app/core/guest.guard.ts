@@ -8,16 +8,18 @@ export const guestGuard: CanActivateFn = () => {
     const auth = inject(Auth);
     const router = inject(Router);
 
-    // Iteration 1 redirects Students and Staff to resources.
+    // Redirect authenticated users to their dashboard.
     const redirectByRole = (role: UserRole) => {
 
-        if (role === 'STUDENT' || role === 'STAFF') {
-            return router.createUrlTree(['/resources']);
+        if (role === 'ADMIN') {
+            return router.createUrlTree(['/admin']);
         }
 
-        // Admin management is not included in Iteration 1.
-        // Allow Admin users to remain on the login page.
-        return true;
+        if (role === 'STAFF') {
+            return router.createUrlTree(['/staff/check-in']);
+        }
+
+        return router.createUrlTree(['/resources']);
     };
 
     // Check the user already stored in Angular.
@@ -27,15 +29,17 @@ export const guestGuard: CanActivateFn = () => {
         return redirectByRole(user.role);
     }
 
-    // Restore any existing session.
+    // Check whether the browser has an existing session.
     return auth.getCurrentUser().pipe(
 
         map(response => redirectByRole(response.role)),
 
         catchError(() => {
             // No active session: allow access to Login.
+            // A temporary server error is also handled here.
             return of(true);
         })
 
     );
+
 };

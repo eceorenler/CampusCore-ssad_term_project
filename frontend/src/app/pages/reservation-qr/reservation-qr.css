@@ -1,0 +1,311 @@
+/* Main page */
+.qr-page {
+    min-height: 100vh;
+    background-color: #F5F7FB;
+    font-family: Inter, Arial, sans-serif;
+}
+
+/* Navigation bar */
+.navbar {
+    height: 80px;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 80px;
+    box-sizing: border-box;
+}
+
+.logo {
+    color: #1E3A5F;
+    font-size: 26px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.nav-links a,
+.nav-links span {
+    color: #64748B;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+.nav-links a.active {
+    color: #1E3A5F;
+    font-weight: 600;
+}
+
+/* Main content */
+.qr-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+.back-link {
+    color: #1E3A5F;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* QR card */
+.qr-card {
+    margin: 24px auto 0;
+    padding: 40px;
+    max-width: 550px;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.qr-card h1 {
+    color: #1E293B;
+    font-size: 28px;
+    margin: 0 0 16px;
+}
+
+.qr-instructions {
+    color: #64748B;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* QR placeholder */
+.qr-placeholder {
+    width: 240px;
+    height: 240px;
+    margin: 0 auto 20px;
+    border: 2px dashed #CBD5E1;
+    border-radius: 12px;
+    background-color: #F8FAFC;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-sizing: border-box;
+}
+
+.qr-placeholder span {
+    color: #1E3A5F;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.qr-placeholder small {
+    color: #64748B;
+    font-size: 12px;
+    max-width: 170px;
+    line-height: 1.5;
+}
+
+.qr-note {
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Reservation details */
+.reservation-details {
+    border-top: 1px solid #E2E8F0;
+    margin-top: 32px;
+    padding-top: 28px;
+}
+
+.reservation-details h2 {
+    color: #1E293B;
+    font-size: 22px;
+    margin: 0 0 16px;
+}
+
+.reservation-details p {
+    color: #64748B;
+    font-size: 15px;
+    margin: 10px 0;
+}
+
+/* Reservation status */
+.status-badge {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background-color: #DCFCE7;
+    color: #166534;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+    .navbar {
+        height: auto;
+        padding: 20px;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .nav-links {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .qr-content {
+        padding: 24px 16px;
+    }
+
+    .qr-card {
+        padding: 28px 18px;
+    }
+
+    .qr-card h1 {
+        font-size: 24px;
+    }
+
+    .qr-placeholder {
+        width: 100%;
+        max-width: 260px;
+        min-height: 260px;
+        height: auto;
+        padding: 10px;
+    }
+}
+
+/* Disabled navigation items */
+.nav-disabled {
+    color: #94A3B8;
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+/* =========================================
+   CampusCore Reservation QR Theme
+   ========================================= */
+
+/* Main page */
+.qr-page {
+    background-color: var(--cc-bg);
+    color: var(--cc-text);
+}
+
+/* Back navigation */
+.back-link {
+    color: var(--cc-heading);
+}
+
+/* QR card */
+.qr-card {
+    background-color: var(--cc-surface);
+    border-color: var(--cc-border);
+}
+
+.qr-card h1 {
+    color: var(--cc-text);
+}
+
+/* Instructions */
+.qr-instructions,
+.qr-note {
+    color: var(--cc-text-secondary);
+}
+
+/* QR display - ALWAYS WHITE for scanning */
+.qr-placeholder {
+    background-color: #FFFFFF;
+    border: 2px solid var(--cc-input-border);
+    color: #1E293B;
+}
+
+/* Text inside the QR display remains readable */
+.qr-placeholder span {
+    color: #1E3A5F;
+}
+
+.qr-placeholder small,
+.qr-placeholder p {
+    color: #475569;
+}
+
+/* Reservation information */
+.reservation-details {
+    border-top-color: var(--cc-border);
+}
+
+.reservation-details h2 {
+    color: var(--cc-text);
+}
+
+.reservation-details p {
+    color: var(--cc-text-secondary);
+}
+
+/* Confirmed status */
+.status-badge {
+    background-color: #DCFCE7;
+    color: #166534;
+}
+
+/* QR code fitting */
+.qr-placeholder qrcode {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+}
+
+.qr-placeholder qrcode img,
+.qr-placeholder qrcode canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Accessibility */
+.back-link:focus-visible {
+    outline: 2px solid var(--cc-heading);
+    outline-offset: 3px;
+}
+
+/* Dark Mode confirmation badge */
+:host-context([data-theme="dark"]) .status-badge {
+    background-color: #263D35;
+    color: #A7D3B7;
+}
+
+/* =========================================
+   Reservation QR - Footer Layout
+   ========================================= */
+
+.qr-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.qr-content {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 900px;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.qr-page>app-footer {
+    flex-shrink: 0;
+}
