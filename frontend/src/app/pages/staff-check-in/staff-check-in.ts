@@ -3,8 +3,17 @@ import { Router } from '@angular/router';
 import { Auth } from '../../core/services/auth';
 import { StudentNavbar } from '../../shared/student-navbar/student-navbar';
 import { FormsModule } from '@angular/forms';
-import { CheckInService } from '../../core/services/check-in';
-import { OnInit } from '@angular/core';
+import {
+  CheckInService,
+  PreviewCheckInResponse
+} from '../../core/services/check-in';
+import { OnInit, DestroyRef } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { HttpErrorResponse } from '@angular/common/http';
+import {
+  formatCampusDate,
+  formatCampusTime
+} from '../../core/utils/date-time.utils';
 import { ResourceService } from '../../core/services/resource';
 import { ApiResourceSummary } from '../../models/resource.model';
 import { ZXingScannerModule } from '@zxing/ngx-scanner';
@@ -30,6 +39,7 @@ export class StaffCheckIn implements OnInit {
   private checkInService = inject(CheckInService);
   private cdr = inject(ChangeDetectorRef);
   private resourceService = inject(ResourceService);
+  private readonly destroyRef = inject(DestroyRef);
 
   // Resources retrieved from FastAPI.
   resources: ApiResourceSummary[] = [];
@@ -67,12 +77,31 @@ export class StaffCheckIn implements OnInit {
 
   qrToken = '';
   resourceId: number | null = null;
-  isVerifying = false;
 
-  // Camera scanner is off until Staff starts it.
+  isPreviewing = false;
+  isVerifying = false;
   isScannerOpen = false;
 
+  preview: PreviewCheckInResponse | null = null;
+
+  private previewQrToken = '';
+
+  reservationId: number | null = null;
+
+  get isBusy(): boolean {
+    return this.isPreviewing || this.isVerifying;
+  }
+
+  get hasPreview(): boolean {
+    return this.preview !== null;
+  }
+
+  // Open the camera for a new QR scan.
   startScanner(): void {
+    if (this.isBusy || this.hasPreview) {
+      return;
+    }
+
     this.resetVerification();
     this.isScannerOpen = true;
   }
@@ -81,118 +110,252 @@ export class StaffCheckIn implements OnInit {
     this.isScannerOpen = false;
   }
 
-  // Receive the QR token without automatically checking in.
+  // Scanning does not automatically check in a reservation.
   onQrScanned(token: string): void {
-    if (!this.isScannerOpen || !token) {
+    if (
+      !this.isScannerOpen ||
+      !token ||
+      this.isBusy ||
+      this.hasPreview
+    ) {
       return;
     }
 
-    this.qrToken = token;
+    this.qTokenChanged(token);
     this.stopScanner();
-
-    // Staff must confirm the selected resource before verifying.
     this.cdr.markForCheck();
   }
 
-  holderName = '';
-  reservationId: number | null = null;
+  // Clear previous results when the QR input changes.
+  qTokenChanged(token: string): void {
+    if (this.isBusy) {
+      return;
+    }
 
-  verifyCheckIn(): void {
+    this.resetVerification();
+    this.qrToken = token;
+  }
+
+  // Changing the resource invalidates the current preview.
+  onResourceChanged(resourceId: number | null): void {
+    if (this.isBusy) {
+      return;
+    }
+
+    this.clearPreview();
+
+    this.resourceId = resourceId;
+    this.reservationId = null;
+    this.verificationStatus = 'idle';
+    this.verificationMessage = '';
+  }
+
+  // Step 1: Get reservation details before checking in.
+  previewCheckIn(): void {
+    if (this.isBusy || this.hasPreview) {
+      return;
+    }
+
     const token = this.qrToken.trim();
     const resourceId = Number(this.resourceId);
 
     if (
-      this.isVerifying ||
       !token ||
+      token.length > 200 ||
       !Number.isInteger(resourceId) ||
-      resourceId <= 0
+      resourceId <= 0 ||
+      !this.resources.some(resource => resource.id === resourceId)
     ) {
       this.verificationStatus = 'error';
       this.verificationMessage =
-        'Enter a valid QR token and resource ID.';
+        'Enter a valid QR token and select a campus resource.';
       return;
     }
 
-    this.isVerifying = true;
+    this.stopScanner();
+    this.clearPreview();
+
+    this.isPreviewing = true;
     this.verificationStatus = 'idle';
     this.verificationMessage = '';
-    this.holderName = '';
     this.reservationId = null;
 
-    this.checkInService.verifyCheckIn({
+    this.checkInService.previewCheckIn({
       qr_token: token,
       resource_id: resourceId
-    }).subscribe({
+    }).pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe({
       next: (response) => {
-        this.isVerifying = false;
-        this.verificationStatus = 'success';
-        this.verificationMessage = 'Reservation checked in successfully.';
-        this.holderName = response.holder_name;
-        this.reservationId = response.reservation_id;
+        this.isPreviewing = false;
 
-        // Clear the sensitive token after successful verification.
+        // Keep the preview and token only in component memory.
+        this.preview = response;
+        this.previewQrToken = token;
+
+        // Remove the token from the visible input.
         this.qrToken = '';
+
         this.cdr.markForCheck();
       },
 
-      error: (error) => {
-        this.isVerifying = false;
-        this.verificationStatus = 'error';
-
-        const backendCode = error.error?.error?.code;
-
-        // Clear sensitive verification data.
-        this.qrToken = '';
-        this.holderName = '';
-        this.reservationId = null;
-
-        if (error.status === 0) {
-          this.verificationMessage =
-            'Cannot connect to the server. Please try again.';
-
-        } else if (error.status === 401) {
-          this.verificationMessage =
-            'Your session has expired. Please log in again.';
-
-        } else if (backendCode === 'CSRF_FAILED') {
-          this.verificationMessage =
-            'Security verification failed. Please refresh the page and try again.';
-
-        } else if (error.status === 403) {
-          this.verificationMessage =
-            'You do not have permission to verify reservations.';
-
-        } else if (error.status === 429) {
-          this.verificationMessage =
-            'Too many verification attempts. Please try again later.';
-
-        } else if (
-          error.status === 400 ||
-          error.status === 404 ||
-          error.status === 409 ||
-          error.status === 422
-        ) {
-          this.verificationMessage =
-            'Verification failed. Please check the QR code and selected resource.';
-
-        } else {
-          this.verificationMessage =
-            'Unable to verify the reservation. Please try again.';
-        }
-
-        this.cdr.markForCheck();
+      error: (error: HttpErrorResponse) => {
+        this.isPreviewing = false;
+        this.handleVerificationError(error);
       }
     });
   }
 
-  // Clear previous verification results and sensitive data.
+  // Step 2: Confirm only after comparing the physical ID.
+  confirmCheckIn(): void {
+    if (
+      this.isBusy ||
+      !this.preview ||
+      !this.previewQrToken
+    ) {
+      return;
+    }
+
+    const currentPreview = this.preview;
+
+    this.isVerifying = true;
+    this.verificationStatus = 'idle';
+    this.verificationMessage = '';
+
+    this.checkInService.verifyCheckIn({
+      qr_token: this.previewQrToken,
+      resource_id: currentPreview.resource_id,
+      confirmation_token: currentPreview.confirmation_token
+    }).pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe({
+      next: (response) => {
+        this.isVerifying = false;
+
+        this.clearPreview();
+        this.qrToken = '';
+
+        this.verificationStatus = 'success';
+        this.verificationMessage =
+          'Reservation checked in successfully.';
+
+        this.reservationId = response.reservation_id;
+
+        this.cdr.markForCheck();
+      },
+
+      error: (error: HttpErrorResponse) => {
+        this.isVerifying = false;
+        this.handleVerificationError(error);
+      }
+    });
+  }
+
+  // Cancel the preview without sending an API request.
+  cancelPreview(): void {
+    if (this.isBusy) {
+      return;
+    }
+
+    this.stopScanner();
+    this.resetVerification();
+    this.cdr.markForCheck();
+  }
+
+  // Display booking times in the campus timezone.
+  formatBookingTime(value: string): string {
+    const date = new Date(value);
+
+    return `${formatCampusDate(date)} ${formatCampusTime(date)}`;
+  }
+
+  // Remove sensitive preview information from component state.
+  private clearPreview(): void {
+    this.preview = null;
+    this.previewQrToken = '';
+  }
+
+  // Handle errors without displaying raw backend messages.
+  private handleVerificationError(
+    error: HttpErrorResponse
+  ): void {
+    const backendCode = error.error?.error?.code;
+
+    this.clearPreview();
+    this.qrToken = '';
+    this.reservationId = null;
+
+    this.verificationStatus = 'error';
+
+    if (error.status === 0) {
+      this.verificationMessage =
+        'Cannot connect to the server. Please try again.';
+
+    } else if (error.status === 401) {
+      this.verificationMessage =
+        'Your session has expired. Please log in again.';
+
+    } else if (backendCode === 'CSRF_FAILED') {
+      this.verificationMessage =
+        'Security verification failed. Please refresh the page and try again.';
+
+    } else if (error.status === 403) {
+      this.verificationMessage =
+        'You do not have permission to verify reservations.';
+
+    } else if (backendCode === 'PREVIEW_EXPIRED') {
+      this.verificationMessage =
+        'The check-in preview has expired. Scan the QR code again.';
+
+    } else if (backendCode === 'INVALID_CONFIRMATION') {
+      this.verificationMessage =
+        'The confirmation is invalid. Scan the QR code again.';
+
+    } else if (backendCode === 'INVALID_QR') {
+      this.verificationMessage =
+        'QR code is not valid.';
+
+    } else if (backendCode === 'INVALID_STATUS') {
+      this.verificationMessage =
+        'This reservation is no longer eligible for check-in.';
+
+    } else if (backendCode === 'SELF_CHECK_IN_FORBIDDEN') {
+      this.verificationMessage =
+        'You cannot verify your own reservation.';
+
+    } else if (backendCode === 'CHECK_IN_WINDOW_CLOSED') {
+      this.verificationMessage =
+        'Check-in is only available during the allowed check-in period.';
+
+    } else if (error.status === 422) {
+      this.verificationMessage =
+        'Invalid verification request. Scan the QR code again.';
+
+    } else if (error.status === 429) {
+      this.verificationMessage =
+        'Too many verification attempts. Please try again later.';
+
+    } else {
+      this.verificationMessage =
+        'Unable to verify the reservation. Please try again.';
+    }
+
+    this.cdr.markForCheck();
+  }
+
+  // Reset the verification flow for a new scan.
   resetVerification(): void {
+    if (this.isBusy) {
+      return;
+    }
+
+    this.clearPreview();
     this.verificationStatus = 'idle';
     this.verificationMessage = '';
     this.qrToken = '';
-    this.holderName = '';
     this.reservationId = null;
   }
+
   // Tracks whether logout is in progress.
   isLoggingOut = false;
 

@@ -68,6 +68,24 @@ The application allows students and staff to browse campus resources, create and
 - Loading states and user-friendly error messages
 - Consistent campus date and time handling (Europe/Istanbul)
 
+## Iteration 3 – Implemented Features
+
+### Staff QR Check-in
+
+- Two-step QR check-in workflow
+- Reservation preview before check-in confirmation
+- Physical identity verification instruction
+- Reservation holder name and booking time display
+- Check-in confirmation using a backend-issued confirmation token
+- Preview cancellation without changing the reservation
+- Error handling for expired and invalid confirmation tokens
+- Duplicate request prevention during preview and confirmation
+- Sensitive preview data cleanup
+- Camera preview mirroring correction
+- Responsive identity verification interface with light and dark theme support
+
+The existing student, staff and admin screens are preserved.
+
 ## Included Screens
 
 | Screen | Access |
@@ -162,13 +180,24 @@ Use the synthetic demo accounts described in the Backend README.
 
 ## Backend Compatibility
 
-Iteration 2 was developed and manually tested against the existing backend implementation based on Backend Technical Specification v1.3, including the approved Admin User Management API extension.
+Iteration 2 was developed and manually tested against the backend implementation based on Backend Technical Specification v1.3, including the approved Admin User Management API extension.
 
-- Repository base commit: `39de6cf`
-- Latest backend-related commit at the time of testing: `2f5b2e4`
+Iteration 3 integrates the two-step QR check-in workflow introduced in Backend Technical Specification v1.4.
+
+- Frontend base commit: `a2dd904`
+- Backend integration commit: `053f757`
+- Backend v1.4 changes: Pull Request #9
+- Two-step QR check-in: Pull Request #10
 - API base path: `/api/v1`
 
-The full Specification v1.4 backend changes are outside the scope of this Iteration 2 delivery.
+The two-step check-in workflow uses:
+
+- `POST /api/v1/check-ins/preview`
+- `POST /api/v1/check-ins/verify`
+
+The confirmation request requires the confirmation token returned by the preview endpoint.
+
+Iteration 3 requires the updated backend. The frontend and backend changes must be coordinated before merging to avoid API compatibility issues.
 
 ## Real and Mock Data
 
@@ -201,6 +230,12 @@ The frontend includes:
 - User-friendly API error handling
 - Privacy warnings for resource descriptions and maintenance reasons
 - A public Privacy Notice for the academic demo
+- Physical identity comparison before check-in confirmation
+- Temporary confirmation token handling in component memory
+- Sensitive preview data cleanup after confirmation, cancellation or API errors
+- No persistent storage of QR confirmation tokens
+- Limited personal information displayed during reservation preview
+- Backend-controlled confirmation token expiry
 
 Authorization, ownership checks and reservation rules are enforced by the backend. Frontend route guards provide an additional interface-level restriction.
 
@@ -248,6 +283,25 @@ Additional verification:
 
 These results represent the frontend developer's manual integration checks and do not replace the team's formal QA testing.
 
+### Iteration 3 Build and Integration Results
+
+Frontend verification was performed on 2 December 2026.
+
+| Verification | Result |
+| --- | --- |
+| TypeScript compilation | Passed |
+| Angular production build | Passed |
+| Git diff whitespace validation | Passed |
+| Backend application startup | Passed |
+| Backend health endpoint | Passed |
+| Camera preview orientation | Corrected |
+
+The final production build completed in 5.838 seconds.
+
+Backend integration was prepared using a separate local Git worktree without merging backend changes into the frontend development branch.
+
+Detailed functional, security and regression testing is handled by the team's QA/Test Engineer.
+
 ## Dependency Security
 
 The previously reported critical `cross-spawn` vulnerability was addressed through dependency updates.
@@ -261,13 +315,14 @@ The production dependency audit reported no vulnerabilities. The earlier full de
 
 A forced major Angular upgrade was avoided to reduce compatibility risk before the project deadline.
 
-## Known Limitations and Iteration 3 Scope
+## Known Limitations
 
-- Iteration 2 uses the existing single-step QR check-in endpoint.
-- Physical identity confirmation before check-in is not yet implemented as a two-step workflow.
-- QR preview, confirmation tokens and preview expiry are planned for Iteration 3, depending on backend implementation.
-- Automatic cancellation of future reservations when a user is promoted to Admin belongs to the planned v1.4 backend update.
-- The remaining v1.4 backend security changes are not included in this frontend delivery.
+- The two-step QR check-in workflow requires the updated v1.4 backend.
+- Confirmation token validity and expiry are enforced by the backend.
+- Physical identity comparison must be performed by the staff member before confirming a check-in.
+- Camera-based QR scanning requires browser camera permission.
+- Backend-specific v1.4 business rules are handled by the backend implementation.
+- Formal QA and acceptance testing are handled separately by the QA/Test Engineer.
 - Self-registration is outside the project scope.
 - The application is intended for a local academic demonstration using synthetic data, not a production deployment.
 
@@ -276,6 +331,8 @@ Admin User Management remains part of Iteration 2, as approved by the Project Ma
 ## Notes
 
 - FastAPI and PostgreSQL must be running for authenticated application features.
+- Follow the Backend README for the available local and Docker-based startup options.
 - Local environment files, dependencies, temporary backup files and generated build output are excluded from Git.
-- The frontend should be tested together with the backend before merging into the main branch.
-- Additional Iteration 3 changes will follow the agreed team scope and code freeze.
+- The frontend requires the updated backend for the two-step QR check-in workflow.
+- Frontend and backend pull requests must be coordinated before merging.
+- Formal QA testing and final acceptance follow the agreed team process.

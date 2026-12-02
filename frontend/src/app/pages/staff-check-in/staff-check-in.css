@@ -452,3 +452,254 @@
 .staff-page>app-footer {
     flex-shrink: 0;
 }
+
+/* =========================================
+   Iteration 3 - Two-Step QR Check-in
+   ========================================= */
+
+/* Step indicator */
+.check-in-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--cc-border);
+}
+
+.check-in-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--cc-text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--cc-input);
+    border: 1px solid var(--cc-border);
+    color: var(--cc-text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.check-in-step.active {
+    color: var(--cc-heading);
+    font-weight: 600;
+}
+
+.check-in-step.active .step-number {
+    background-color: var(--cc-brand);
+    border-color: var(--cc-brand);
+    color: #FFFFFF;
+}
+
+.step-divider {
+    width: 32px;
+    height: 1px;
+    background-color: var(--cc-border);
+}
+
+/* Identity verification panel */
+.identity-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.preview-heading h2 {
+    margin: 0 0 8px;
+    color: var(--cc-text);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.preview-heading p {
+    margin: 0;
+    color: var(--cc-text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Physical ID verification instruction */
+.identity-instruction {
+    padding: 18px;
+    border: 1px solid var(--cc-border);
+    border-left: 4px solid var(--cc-brand);
+    border-radius: 8px;
+    background-color: var(--cc-input);
+}
+
+.identity-instruction strong {
+    color: var(--cc-heading);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.identity-instruction p {
+    margin: 8px 0 0;
+    color: var(--cc-text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Reservation holder */
+.holder-details {
+    padding: 20px;
+    border: 1px solid var(--cc-border);
+    border-radius: 10px;
+    background-color: var(--cc-input);
+}
+
+.preview-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--cc-text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.holder-details h3 {
+    margin: 0;
+    color: var(--cc-text);
+    font-size: 24px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Booking start and end times */
+.booking-time-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.booking-time-item {
+    padding: 16px;
+    border: 1px solid var(--cc-border);
+    border-radius: 10px;
+    background-color: var(--cc-surface);
+}
+
+.booking-time-item strong {
+    display: block;
+    color: var(--cc-text);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Preview expiration information */
+.preview-expiry {
+    padding: 12px 14px;
+    border-radius: 8px;
+    background-color: var(--cc-input);
+    color: var(--cc-text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Confirmation and cancellation buttons */
+.preview-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 12px;
+}
+
+.cancel-preview-button {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 16px;
+    background-color: transparent;
+    border: 1px solid var(--cc-input-border);
+    border-radius: 8px;
+    color: var(--cc-text);
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease;
+}
+
+.cancel-preview-button:hover:not(:disabled) {
+    background-color: var(--cc-input);
+}
+
+.cancel-preview-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.cancel-preview-button:focus-visible {
+    outline: 2px solid var(--cc-heading);
+    outline-offset: 3px;
+}
+
+.preview-actions .verify-button {
+    min-height: 48px;
+    height: auto;
+    padding: 10px 16px;
+    font-family: inherit;
+}
+
+/* Scanner button spacing */
+.scanner-placeholder .verify-button {
+    margin-top: 18px;
+}
+
+/* Responsive two-step layout */
+@media (max-width: 480px) {
+
+    .check-in-steps {
+        gap: 10px;
+    }
+
+    .check-in-step {
+        gap: 6px;
+        font-size: 12px;
+    }
+
+    .step-number {
+        width: 26px;
+        height: 26px;
+        font-size: 12px;
+    }
+
+    .step-divider {
+        width: 16px;
+        flex-shrink: 0;
+    }
+
+    .booking-time-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .preview-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .holder-details h3 {
+        font-size: 21px;
+    }
+
+    .identity-preview {
+        gap: 20px;
+    }
+}
+
+/* Correct mirrored camera preview */
+:host ::ng-deep zxing-scanner video {
+    transform: scaleX(-1);
+}
