@@ -9,29 +9,45 @@
         <section class="page-heading">
             <h1>QR Check-in Verification</h1>
             <p>
-                Verify student reservations for campus resources.
+                Verify reservations and confirm the reservation holder's identity.
             </p>
         </section>
 
-        <!-- Verification card -->
         <section class="verification-card">
 
-            <!-- Camera-based QR scanner -->
+            <!-- Step indicator -->
+            <div class="check-in-steps">
+                <div class="check-in-step" [class.active]="!hasPreview">
+                    <span class="step-number">1</span>
+                    <span>Scan QR Code</span>
+                </div>
+
+                <div class="step-divider"></div>
+
+                <div class="check-in-step" [class.active]="hasPreview">
+                    <span class="step-number">2</span>
+                    <span>Verify Identity</span>
+                </div>
+            </div>
+
+            @if (!hasPreview) {
+
+            <!-- STEP 1: Camera-based QR scanner -->
             <div class="scanner-placeholder">
 
                 <h2>QR Scanner</h2>
 
                 @if (!isScannerOpen) {
 
-                <p>Scan a student's QR code using your camera.</p>
+                <p>Scan the reservation holder's QR code using your camera.</p>
 
-                <button type="button" class="verify-button" [disabled]="isVerifying" (click)="startScanner()">
+                <button type="button" class="verify-button" [disabled]="isBusy" (click)="startScanner()">
                     Start Camera
                 </button>
 
                 } @else {
 
-                <p>Position the student's QR code in front of the camera.</p>
+                <p>Position the QR code in front of the camera.</p>
 
                 <zxing-scanner [autostart]="true" (scanSuccess)="onQrScanned($event)">
                 </zxing-scanner>
@@ -44,15 +60,16 @@
 
             </div>
 
-            <!-- QR token input -->
+            <!-- Manual QR token input -->
             <div class="form-group">
                 <label for="qr-token">QR Token</label>
 
                 <input id="qr-token" type="text" placeholder="Enter or scan QR token" autocomplete="off"
-                    spellcheck="false" maxlength="200" [(ngModel)]="qrToken" [disabled]="isVerifying" />
+                    spellcheck="false" maxlength="200" [ngModel]="qrToken" (ngModelChange)="qTokenChanged($event)"
+                    [disabled]="isBusy" />
 
                 <small class="qr-token-help">
-                    Enter the secure token from the student's QR code.
+                    Enter the secure token from the reservation holder's QR code.
                 </small>
             </div>
 
@@ -60,16 +77,20 @@
             <div class="form-group">
                 <label for="resource-id">Campus Resource</label>
 
-                <select id="resource-id" [(ngModel)]="resourceId" [disabled]="isVerifying || isLoadingResources">
+                <select id="resource-id" [ngModel]="resourceId" (ngModelChange)="onResourceChanged($event)"
+                    [disabled]="isBusy || isLoadingResources">
 
                     <option [ngValue]="null">
                         Select a resource
                     </option>
 
                     @for (resource of resources; track resource.id) {
+
                     <option [ngValue]="resource.id">
-                        {{ resource.name }} - {{ resource.location || 'Location unavailable' }}
+                        {{ resource.name }} -
+                        {{ resource.location || 'Location unavailable' }}
                     </option>
+
                     }
 
                 </select>
@@ -81,40 +102,123 @@
                 @if (resourceError) {
                 <small role="alert">{{ resourceError }}</small>
                 }
+
             </div>
 
-            <!-- Verification button -->
-            <button type="button" class="verify-button" [disabled]="isVerifying || !qrToken.trim() || !resourceId"
-                (click)="verifyCheckIn()">
-                {{ isVerifying ? 'Verifying...' : 'Verify Check-in' }}
+            <!-- Request reservation preview -->
+            <button type="button" class="verify-button"
+                [disabled]="isBusy || isLoadingResources || !qrToken.trim() || !resourceId" (click)="previewCheckIn()">
+
+                {{ isPreviewing ? 'Loading Preview...' : 'Preview Reservation' }}
+
             </button>
 
-            <!-- Verification results -->
-            @if (verificationStatus === 'success') {
+            }
 
-            <div class="verification-result success" role="status">
-                <h2>Check-in Successful!</h2>
+            <!-- STEP 2: Identity verification -->
+            @if (preview; as booking) {
 
-                <p>
-                    {{ verificationMessage }}
-                </p>
+            <div class="identity-preview">
 
-                <p>Reservation ID: {{ reservationId }}</p>
-                <p>Reservation Holder: {{ holderName }}</p>
-                <p>Please compare the holder's name with their student ID card.</p>
+                <div class="preview-heading">
+                    <h2>Identity Verification</h2>
+
+                    <p>
+                        Review the reservation details before confirming.
+                    </p>
+                </div>
+
+                <!-- Physical ID check instruction -->
+                <div class="identity-instruction">
+                    <strong>Physical ID Check Required</strong>
+
+                    <p>
+                        Compare the reservation holder's name with their
+                        physical university ID card before confirming.
+                    </p>
+                </div>
+
+                <!-- Reservation holder -->
+                <div class="holder-details">
+
+                    <span class="preview-label">
+                        Reservation Holder
+                    </span>
+
+                    <h3>{{ booking.holder_name }}</h3>
+
+                </div>
+
+                <!-- Booking times -->
+                <div class="booking-time-grid">
+
+                    <div class="booking-time-item">
+                        <span class="preview-label">Start Time</span>
+
+                        <strong>
+                            {{ formatBookingTime(booking.start_time) }}
+                        </strong>
+                    </div>
+
+                    <div class="booking-time-item">
+                        <span class="preview-label">End Time</span>
+
+                        <strong>
+                            {{ formatBookingTime(booking.end_time) }}
+                        </strong>
+                    </div>
+
+                </div>
+
+                <!-- Preview expiry information -->
+                <div class="preview-expiry">
+                    This preview is valid for up to 2 minutes.
+                    Scan the QR code again if it expires.
+                </div>
+
+                <!-- Confirmation actions -->
+                <div class="preview-actions">
+
+                    <button type="button" class="cancel-preview-button" [disabled]="isBusy" (click)="cancelPreview()">
+                        Cancel
+                    </button>
+
+                    <button type="button" class="verify-button" [disabled]="isBusy" (click)="confirmCheckIn()">
+
+                        {{ isVerifying ? 'Confirming...' : 'Confirm Check-in' }}
+
+                    </button>
+
+                </div>
 
             </div>
 
             }
 
+            <!-- Successful check-in -->
+            @if (verificationStatus === 'success') {
+
+            <div class="verification-result success" role="status">
+
+                <h2>Check-in Successful!</h2>
+
+                <p>{{ verificationMessage }}</p>
+
+                <p>Reservation ID: {{ reservationId }}</p>
+
+            </div>
+
+            }
+
+            <!-- Failed verification -->
             @if (verificationStatus === 'error') {
 
             <div class="verification-result error" role="alert">
+
                 <h2>Verification Failed</h2>
 
-                <p>
-                    {{ verificationMessage }}
-                </p>
+                <p>{{ verificationMessage }}</p>
+
             </div>
 
             }
