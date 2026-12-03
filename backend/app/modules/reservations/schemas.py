@@ -1,9 +1,10 @@
-from pydantic import AwareDatetime, BaseModel
+from pydantic import AwareDatetime, BaseModel, ConfigDict
 
 from app.core.api_types import ApiDateTime
 
 
 class ReservationCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")  # spec v1.4: unknown fields -> 422
     # Never accept user_id / role from the client: the owner is the logged-in user (spec section 4).
     resource_id: int
     start_time: AwareDatetime  # ISO 8601 with offset, e.g. 2026-11-20T10:00:00+03:00

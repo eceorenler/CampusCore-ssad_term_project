@@ -1,7 +1,7 @@
 # CampusCore Backend
 
 Campus Resource Reservation and QR Check-in System, SWE307 term project.
-Implements the **CampusCore Backend Technical Specification v1.3** (see `docs/`).
+Implements the **CampusCore Backend Technical Specification v1.4** (see `docs/`; v1.4 status in `docs/spec-v1.4-implementation.md`).
 
 Stack: Python 3.11+ · FastAPI · PostgreSQL 16 · SQLAlchemy 2 · Alembic · Argon2id · AES-GCM
 
@@ -15,6 +15,28 @@ Stack: Python 3.11+ · FastAPI · PostgreSQL 16 · SQLAlchemy 2 · Alembic · Ar
 | 4 | Reservation lifecycle, scheduled closures with automatic cancellation | Done |
 | 5 | QR re-display, staff check-in, no-show job | Done |
 | 6 | Developer tests (`tests/test_api.py`, `tests/test_schema.py`) | Written |
+
+## Run with Docker (recommended on Windows)
+
+Needs only Docker Desktop. Use this if Windows blocks `pip` or Python packages
+("Uygulama Denetimi ilkesi bu dosyayı engelledi" / Smart App Control).
+
+```powershell
+copy .env.example .env          # then fill QR_ENCRYPTION_KEY (see the comment in .env)
+docker compose up -d --build    # database + API on http://localhost:8000
+docker compose exec api python -m app.scripts.seed    # demo users and resources (once)
+```
+
+After changing backend code, run `docker compose up -d --build` again.
+
+Run the tests in a container (database must be running):
+
+```powershell
+docker run --rm -v "${PWD}:/app" -w /app `
+  -e TEST_DATABASE_URL=postgresql+psycopg://campuscore:campuscore@host.docker.internal:5432/campuscore_test `
+  python:3.12-slim `
+  sh -c "pip install -q -r requirements.txt && pytest -v"
+```
 
 ## Run locally
 

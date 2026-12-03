@@ -17,5 +17,19 @@ services:
       interval: 5s
       retries: 10
 
+  # The API in a container: works on machines where Windows blocks local Python packages.
+  # Start everything with:  docker compose up -d --build
+  api:
+    build: .
+    env_file: .env
+    environment:
+      # Inside Docker the database host is the "db" service, not localhost.
+      DATABASE_URL: postgresql+psycopg://campuscore:campuscore@db:5432/campuscore
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   pgdata:

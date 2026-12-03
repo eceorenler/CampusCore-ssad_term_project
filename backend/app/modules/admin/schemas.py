@@ -58,6 +58,7 @@ class ResourceDeactivated(BaseModel):
 # ---------- scheduled closures ----------
 
 class ClosureCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")  # spec v1.4: unknown fields -> 422
     starts_at: AwareDatetime
     ends_at: AwareDatetime
     reason: str | None = Field(default=None, max_length=255)
@@ -116,6 +117,7 @@ class AdminUserItem(BaseModel):
 
 
 class RoleChange(BaseModel):
+    model_config = ConfigDict(extra="forbid")  # spec v1.4: unknown fields -> 422
     role: Role
 
 
