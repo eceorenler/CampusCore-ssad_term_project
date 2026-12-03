@@ -37,6 +37,8 @@ class Settings(BaseSettings):
     # Business rules (spec R1, R6). Kept here so they are defined in one place.
     max_reservation_minutes: int = 120
     check_in_grace_minutes: int = 15
+    # Two-step QR check-in: how long a preview's confirmation token stays valid (agreed: 2 minutes).
+    check_in_preview_seconds: int = 120
 
     # Resource opening hours are local wall-clock times in this zone (spec section 2).
     campus_timezone: str = "Europe/Istanbul"

@@ -81,6 +81,16 @@ def decrypt_qr_token(stored: str) -> str:
     return AESGCM(_qr_key()).decrypt(nonce, ciphertext, None).decode("utf-8")
 
 
+def check_in_confirmation_mac(message: str) -> str:
+    """HMAC-SHA256 for check-in confirmation tokens (two-step QR check-in, spec v1.4).
+
+    The key is derived from the QR key, so no extra secret has to be configured,
+    and it is still separate from the AES key itself.
+    """
+    key = hashlib.sha256(b"campuscore/check-in-confirmation/" + _qr_key()).digest()
+    return hmac.new(key, message.encode("utf-8"), hashlib.sha256).hexdigest()
+
+
 def generate_qr_token() -> tuple[str, str, str]:
     """New QR token for a reservation: (plain token, sha256 digest, ciphertext)."""
     token = new_token()

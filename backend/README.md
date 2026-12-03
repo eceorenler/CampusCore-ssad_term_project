@@ -121,7 +121,8 @@ expiry, ADMIN cannot book, usage counts, the admin user list and role changes.
 | GET | `/reservations/{id}` | Owner / ADMIN |
 | POST | `/reservations/{id}/cancel` | Owner, CSRF |
 | GET | `/reservations/{id}/qr` | Owner |
-| POST | `/check-ins/verify` | STAFF, CSRF |
+| POST | `/check-ins/preview` | STAFF, CSRF (step 1: holder name + confirmation token, no change) |
+| POST | `/check-ins/verify` | STAFF, CSRF (step 2: needs `confirmation_token` from the preview) |
 | POST | `/admin/resources` | ADMIN, CSRF |
 | PATCH | `/admin/resources/{id}` | ADMIN, CSRF |
 | POST | `/admin/resources/{id}/deactivate` | ADMIN, CSRF |
