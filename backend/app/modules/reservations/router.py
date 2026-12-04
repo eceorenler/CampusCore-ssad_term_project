@@ -30,7 +30,8 @@ write = [Depends(_booker), Depends(csrf_protect)]
 @router.post("", response_model=ReservationCreated, status_code=status.HTTP_201_CREATED, dependencies=write)
 def create_reservation(body: ReservationCreate, user: Booker, db: DbSession):
     r = service.create(db, user, body.resource_id, body.start_time, body.end_time)
-    return ReservationCreated(id=r.id, resource_id=r.resource_id, start_time=r.start_time, end_time=r.end_time,
+    return ReservationCreated(id=r.id, resource_id=r.resource_id, resource_name=r.resource_name,
+                              resource_location=r.resource_location, start_time=r.start_time, end_time=r.end_time,
                               status=r.status, qr_available=True)
 
 

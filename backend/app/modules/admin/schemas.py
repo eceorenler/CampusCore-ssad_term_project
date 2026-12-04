@@ -89,6 +89,8 @@ class AdminReservationItem(BaseModel):
     id: int
     user_id: int
     resource_id: int
+    resource_name: str
+    resource_location: str | None
     status: str
     start_time: ApiDateTime
     end_time: ApiDateTime

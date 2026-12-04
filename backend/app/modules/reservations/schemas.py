@@ -14,6 +14,8 @@ class ReservationCreate(BaseModel):
 class ReservationCreated(BaseModel):
     id: int
     resource_id: int
+    resource_name: str
+    resource_location: str | None
     start_time: ApiDateTime
     end_time: ApiDateTime
     status: str
@@ -23,6 +25,8 @@ class ReservationCreated(BaseModel):
 class ReservationListItem(BaseModel):
     id: int
     resource_id: int
+    resource_name: str
+    resource_location: str | None
     status: str
     start_time: ApiDateTime
     end_time: ApiDateTime
@@ -35,6 +39,8 @@ class ReservationDetail(BaseModel):
 
     id: int
     resource_id: int
+    resource_name: str
+    resource_location: str | None
     user_id: int
     status: str
     start_time: ApiDateTime

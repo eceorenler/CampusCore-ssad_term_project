@@ -152,6 +152,16 @@ class Reservation(Base):
     resource: Mapped[Resource] = relationship(back_populates="reservations")
     check_in: Mapped["CheckIn | None"] = relationship(back_populates="reservation")
 
+    # Shown in reservation responses so the frontend can display the resource without a
+    # second request (issues #11 and #12). Read through the relationship, not stored.
+    @property
+    def resource_name(self) -> str:
+        return self.resource.name
+
+    @property
+    def resource_location(self) -> str | None:
+        return self.resource.location
+
     __table_args__ = (
         CheckConstraint(_in_list("status", ReservationStatus), name="status"),
         CheckConstraint("end_time > start_time", name="time_order"),
