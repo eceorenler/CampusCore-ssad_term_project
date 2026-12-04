@@ -4,7 +4,7 @@ from datetime import datetime
 
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from app.core import clock
 from app.core.errors import AppError
@@ -78,7 +78,8 @@ def list_own(db: Session, user: User, status: ReservationStatus | None, offset: 
     if status is not None:
         query = query.where(Reservation.status == status.value)
     total = db.scalar(select(func.count()).select_from(query.subquery()))
-    items = db.scalars(query.order_by(Reservation.start_time.desc(), Reservation.id.desc()).offset(offset).limit(limit))
+    items = db.scalars(query.options(selectinload(Reservation.resource))
+                       .order_by(Reservation.start_time.desc(), Reservation.id.desc()).offset(offset).limit(limit))
     return list(items), total
 
 
