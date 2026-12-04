@@ -109,6 +109,15 @@
 .resource-image {
     height: 170px;
     background-color: #E2E8F0;
+    overflow: hidden;
+}
+
+.resource-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 }
 
 .resource-info {

@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { StudentNavbar } from '../../shared/student-navbar/student-navbar';
 import { CreateReservationResponse } from '../../core/services/reservation';
 import { Footer } from '../../shared/footer/footer';
+import { getResourceImage } from '../../core/utils/resource-image.utils';
 
 @Component({
   selector: 'app-reservation-confirmation',
@@ -16,6 +17,8 @@ export class ReservationConfirmation {
 
   reservationId: number | null = null;
   resourceName = '';
+  resourceLocation = '';
+  resourceImage: string | null = null;
   reservationDate = '';
   reservationTime = '';
 
@@ -24,6 +27,7 @@ export class ReservationConfirmation {
     const state = history.state as {
       reservation?: CreateReservationResponse;
       resourceName?: string;
+      resourceType?: string;
     };
 
     if (state.reservation?.status === 'CONFIRMED') {
@@ -31,7 +35,16 @@ export class ReservationConfirmation {
 
       this.reservationConfirmed = true;
       this.reservationId = reservation.id;
-      this.resourceName = state.resourceName ?? '';
+
+      this.resourceName =
+        reservation.resource_name?.trim() ||
+        state.resourceName ||
+        'Inactive resource';
+
+      this.resourceLocation =
+        reservation.resource_location?.trim() ||
+        'Location unavailable';
+      this.resourceImage = getResourceImage(state.resourceType ?? '');
 
       // Display times in the campus timezone.
       const start = new Date(reservation.start_time);

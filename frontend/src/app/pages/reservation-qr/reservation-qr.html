@@ -58,7 +58,9 @@
 
                 <h2>Reservation #{{ reservation.id }}</h2>
 
-                <p>Resource ID: {{ reservation.resource_id }}</p>
+                <p>Resource: {{ reservation.resource_name || 'Inactive resource' }}</p>
+
+                <p>Location: {{ reservation.resource_location || 'Location unavailable' }}</p>
 
                 <p>
                     Date:

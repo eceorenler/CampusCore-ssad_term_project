@@ -11,8 +11,6 @@ import { RouterLink } from '@angular/router';
 import { ReservationService } from '../../core/services/reservation';
 import { Reservation, ReservationStatus } from '../../models/reservation.model';
 import { StudentNavbar } from '../../shared/student-navbar/student-navbar';
-import { ResourceService } from '../../core/services/resource';
-import { forkJoin } from 'rxjs';
 import { Footer } from '../../shared/footer/footer';
 import {
   formatCampusDate,
@@ -89,8 +87,6 @@ export class MyReservations implements OnInit {
 
   private reservationService = inject(ReservationService);
 
-  private resourceService = inject(ResourceService);
-
   // Reservations loaded from FastAPI.
   reservations: Reservation[] = [];
 
@@ -104,28 +100,20 @@ export class MyReservations implements OnInit {
     this.isLoading = true;
     this.errorMessage = '';
 
-    forkJoin({
-      reservations: this.reservationService.getAllReservationsFromApi(),
-      resources: this.resourceService.getAllResourcesFromApi()
-    }).subscribe({
-      next: ({ reservations, resources }) => {
+    this.reservationService.getAllReservationsFromApi().subscribe({
+      next: (reservations) => {
 
-        this.reservations = reservations.map(reservation => {
-          const resource = resources.find(
-            item => item.id === reservation.resource_id
-          );
-
-          return {
-            id: reservation.id,
-            resourceName: resource?.name ?? 'Unknown Resource',
-            location: resource?.location ?? 'Location unavailable',
-            date: formatCampusDate(reservation.start_time),
-            startTime: formatCampusTime(reservation.start_time),
-            endTime: formatCampusTime(reservation.end_time),
-            startDateTime: reservation.start_time,
-            status: reservation.status as ReservationStatus
-          };
-        });
+        // Use resource information returned with each reservation.
+        this.reservations = reservations.map(reservation => ({
+          id: reservation.id,
+          resourceName: reservation.resource_name?.trim() || 'Inactive resource',
+          location: reservation.resource_location?.trim() || 'Location unavailable',
+          date: formatCampusDate(reservation.start_time),
+          startTime: formatCampusTime(reservation.start_time),
+          endTime: formatCampusTime(reservation.end_time),
+          startDateTime: reservation.start_time,
+          status: reservation.status as ReservationStatus
+        }));
 
         this.isLoading = false;
         this.cdr.markForCheck();

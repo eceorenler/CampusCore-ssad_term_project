@@ -72,7 +72,11 @@
 
             <article class="resource-card">
 
-                <div class="resource-image"></div>
+                <div class="resource-image">
+                    @if (getResourceImage(resource.type); as imageUrl) {
+                    <img [src]="imageUrl" alt="" loading="lazy" decoding="async">
+                    }
+                </div>
 
                 <div class="resource-info">
 

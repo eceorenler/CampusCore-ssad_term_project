@@ -258,3 +258,14 @@
     box-sizing: border-box;
     flex: 1 0 auto;
 }
+
+/* Booked resource category image */
+.confirmation-resource-image {
+    display: block;
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
