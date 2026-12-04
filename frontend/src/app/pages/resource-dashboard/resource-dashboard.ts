@@ -5,6 +5,7 @@ import { Resource } from '../../models/resource.model';
 import { Auth } from '../../core/services/auth';
 import { StudentNavbar } from '../../shared/student-navbar/student-navbar';
 import { Footer } from '../../shared/footer/footer';
+import { getResourceImage } from '../../core/utils/resource-image.utils';
 
 @Component({
   selector: 'app-resource-dashboard',
@@ -120,6 +121,9 @@ export class ResourceDashboard implements OnInit {
       }
     });
   }
+  
+  // Use the shared resource image utility.
+  readonly getResourceImage = getResourceImage;
 
   selectedCategory = 'All';
 

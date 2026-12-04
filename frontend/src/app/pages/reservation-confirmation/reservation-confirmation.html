@@ -21,6 +21,11 @@
             </p>
 
             <div class="confirmation-details">
+
+                @if (resourceImage) {
+                <img class="confirmation-resource-image" [src]="resourceImage" alt="" decoding="async">
+                }
+
                 <h2>Reservation Details</h2>
 
                 <p>Reservation ID: #{{ reservationId }}</p>

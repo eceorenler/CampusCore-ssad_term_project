@@ -38,7 +38,11 @@
             @if (resource) {
 
             <!-- Resource information -->
-            <div class="resource-image" aria-label="Resource image placeholder"></div>
+            <div class="resource-image">
+                @if (getResourceImage(resource.type); as imageUrl) {
+                <img [src]="imageUrl" alt="" decoding="async">
+                }
+            </div>
 
             <h1>{{ resource.name }}</h1>
 

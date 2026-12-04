@@ -14,6 +14,7 @@ import {
   createCampusDateTime,
   getCampusToday
 } from '../../core/utils/date-time.utils';
+import { getResourceImage } from '../../core/utils/resource-image.utils';
 
 @Component({
   selector: 'app-resource-details',
@@ -273,7 +274,8 @@ export class ResourceDetails {
         this.router.navigate(['/reservation-confirmation'], {
           state: {
             reservation: response,
-            resourceName: this.resource?.name ?? ''
+            resourceName: this.resource?.name ?? '',
+            resourceType: this.resource?.type ?? ''
           }
         });
       },
@@ -328,6 +330,9 @@ export class ResourceDetails {
   }
 
   resource: Resource | undefined;
+
+  // Use the shared resource image utility.
+  readonly getResourceImage = getResourceImage;
 
   // Opening hours returned by FastAPI.
   opensAt = '';
