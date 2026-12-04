@@ -1,17 +1,33 @@
 # CampusCore - System Architecture
 
-This directory contains the software design and technical
-architecture documentation for the CampusCore project.
+This directory contains the technical architecture documentation and UML diagrams for the CampusCore project.
 
-## Contents
+## Technical Documents
 
-- Backend Technical Specification
-- Section 5.7 - Software Design
-- Section 5.8 - Technical Architecture
-- Security and Privacy Decision Report
-- UML and Architecture Diagrams
+- [Backend Technical Specification v1.5](CampusCore_Backend_Technical_Specification_v1.5_Final_Reviewed.pdf)
+- [Security and Privacy Decision Report](CampusCore_Security_Privacy_Decision_Report.pdf)
 
-## Status
+## UML and Architecture Diagrams
 
-Work in progress. Final documentation will be updated
-after the Iteration 3 implementation review.
+- [Class Diagram](diagrams/class_diagram.png)
+- [Reservation Sequence Diagram](diagrams/reservation_sequence.png)
+- [QR Check-in Sequence Diagram](diagrams/qr_checkin_sequence.png)
+- [Resource Closure Sequence Diagram](diagrams/resource_closure_sequence.png)
+- [Reservation State Machine Diagram](diagrams/reservation_state_machine.png)
+- [Component Diagram](diagrams/component_diagram.png)
+- [Deployment Diagram](diagrams/deployment_diagram.png)
+
+## Technology Stack
+
+- Frontend: Angular, TypeScript
+- Backend: Python, FastAPI
+- Database: PostgreSQL
+- ORM: SQLAlchemy
+- Architecture: Layered Modular Monolith
+- Deployment: Docker Compose
+
+## Documentation Status
+
+The technical documentation has been updated following the Iteration 3 implementation review.
+
+
