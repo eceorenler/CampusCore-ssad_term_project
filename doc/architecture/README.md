@@ -30,4 +30,4 @@ This directory contains the technical architecture documentation and UML diagram
 
 The technical documentation has been updated following the Iteration 3 implementation review.
 
-Sections 5.7 (Software Design) and 5.8 (Technical Architecture) are maintained separately as part of the final project report.
+
