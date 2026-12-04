@@ -57,6 +57,8 @@ export interface AdminReservationItem {
   id: number;
   user_id: number;
   resource_id: number;
+  resource_name: string;
+  resource_location: string | null;
   status: string;
   start_time: string;
   end_time: string;

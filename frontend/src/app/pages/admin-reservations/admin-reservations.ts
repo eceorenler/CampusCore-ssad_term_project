@@ -139,20 +139,14 @@ export class AdminReservations implements OnInit, OnDestroy {
         this.totalReservations = reservations.total;
         this.resources = resources;
 
-        this.reservations = reservations.items.map(reservation => {
-          const resource = resources.find(
-            item => item.id === reservation.resource_id
-          );
-
-          return {
-            ...reservation,
-            resourceName: resource?.name ?? 'Unknown Resource',
-            location: resource?.location ?? 'Location unavailable',
-            date: formatCampusDate(reservation.start_time),
-            startTime: formatCampusTime(reservation.start_time),
-            endTime: formatCampusTime(reservation.end_time)
-          };
-        });
+        this.reservations = reservations.items.map(reservation => ({
+          ...reservation,
+          resourceName: reservation.resource_name?.trim() || 'Inactive resource',
+          location: reservation.resource_location?.trim() || 'Location unavailable',
+          date: formatCampusDate(reservation.start_time),
+          startTime: formatCampusTime(reservation.start_time),
+          endTime: formatCampusTime(reservation.end_time)
+        }));
 
         // Loading state for API requests.
         this.isLoading = false;

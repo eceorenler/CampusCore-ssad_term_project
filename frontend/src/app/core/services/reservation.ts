@@ -11,6 +11,8 @@ export interface CreateReservationRequest {
 export interface CreateReservationResponse {
   id: number;
   resource_id: number;
+  resource_name: string;
+  resource_location: string | null;
   start_time: string;
   end_time: string;
   status: string;
@@ -20,6 +22,8 @@ export interface CreateReservationResponse {
 export interface ApiReservation {
   id: number;
   resource_id: number;
+  resource_name: string;
+  resource_location: string | null;
   start_time: string;
   end_time: string;
   status: string;
@@ -41,6 +45,8 @@ export interface CancelReservationResponse {
 export interface ReservationDetailResponse {
   id: number;
   resource_id: number;
+  resource_name: string;
+  resource_location: string | null;
   user_id: number;
   status: string;
   start_time: string;

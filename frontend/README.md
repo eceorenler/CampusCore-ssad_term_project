@@ -86,6 +86,29 @@ The application allows students and staff to browse campus resources, create and
 
 The existing student, staff and admin screens are preserved.
 
+## Final Frontend Improvements
+
+### Resource Images
+
+- Category-based images for Study Rooms, Laboratories, Meeting Rooms and Equipment
+- Consistent resource images on the Resource Dashboard, Resource Details and Reservation Confirmation screens
+- Shared image utility for consistent category mapping
+- Responsive image display with light and dark theme support
+- Project Manager-approved image assets stored in the frontend public directory
+
+### Reservation Information Improvements
+
+- Integration of resource name and location fields returned by the backend
+- Resource name and location displayed in My Reservations
+- Resource name and location displayed instead of Resource ID on the Reservation QR Code screen
+- Resource information displayed on the Reservation Confirmation screen
+- Updated resource information in Admin Reservation Records
+- Resource names preserved in reservation history after resource deactivation
+- Fallback messages for missing resource information
+- Removal of the unnecessary resource list request from My Reservations
+
+These improvements address GitHub issues #11 and #12 using the backend changes introduced in Pull Request #17.
+
 ## Included Screens
 
 | Screen | Access |
@@ -199,6 +222,24 @@ The confirmation request requires the confirmation token returned by the preview
 
 Iteration 3 requires the updated backend. The frontend and backend changes must be coordinated before merging to avoid API compatibility issues.
 
+### Final Reservation API Integration
+
+The final frontend improvements use the additional reservation response fields introduced in Pull Request #17:
+
+- `resource_name`
+- `resource_location`
+
+These fields are returned by:
+
+- `POST /api/v1/reservations`
+- `GET /api/v1/reservations`
+- `GET /api/v1/reservations/{id}`
+- `GET /api/v1/admin/reservations`
+
+The frontend uses these fields directly to display resource information, including reservations associated with deactivated resources.
+
+The final reservation information improvements require the backend changes from Pull Request #17.
+
 ## Real and Mock Data
 
 The main application flows use data from the FastAPI backend and PostgreSQL database.
@@ -302,6 +343,24 @@ Backend integration was prepared using a separate local Git worktree without mer
 
 Detailed functional, security and regression testing is handled by the team's QA/Test Engineer.
 
+### Final Frontend Build Results
+
+Frontend compilation and build checks were performed on 4 December 2026.
+
+| Verification | Result |
+| --- | --- |
+| TypeScript compilation | Passed |
+| Angular production build | Passed |
+| Git diff whitespace validation | Passed |
+
+Final production build:
+
+- Build duration: 3.705 seconds
+- Initial bundle size: 291.12 kB
+- Estimated initial transfer size: 79.65 kB
+
+These results confirm successful frontend compilation and build generation. Backend-connected verification and formal QA testing are separate from these checks.
+
 ## Dependency Security
 
 The previously reported critical `cross-spawn` vulnerability was addressed through dependency updates.
@@ -325,6 +384,8 @@ A forced major Angular upgrade was avoided to reduce compatibility risk before t
 - Formal QA and acceptance testing are handled separately by the QA/Test Engineer.
 - Self-registration is outside the project scope.
 - The application is intended for a local academic demonstration using synthetic data, not a production deployment.
+- The final reservation information improvements require the backend changes introduced in Pull Request #17.
+- Resource category images are illustrative. Reservation history and QR responses do not currently include the resource category required for image selection.
 
 Admin User Management remains part of Iteration 2, as approved by the Project Manager and System Architect.
 

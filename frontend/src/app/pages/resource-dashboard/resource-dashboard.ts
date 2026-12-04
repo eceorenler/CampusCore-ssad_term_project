@@ -121,7 +121,7 @@ export class ResourceDashboard implements OnInit {
       }
     });
   }
-  
+
   // Use the shared resource image utility.
   readonly getResourceImage = getResourceImage;
 

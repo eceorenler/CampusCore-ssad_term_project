@@ -17,6 +17,7 @@ export class ReservationConfirmation {
 
   reservationId: number | null = null;
   resourceName = '';
+  resourceLocation = '';
   resourceImage: string | null = null;
   reservationDate = '';
   reservationTime = '';
@@ -34,9 +35,17 @@ export class ReservationConfirmation {
 
       this.reservationConfirmed = true;
       this.reservationId = reservation.id;
-      this.resourceName = state.resourceName ?? '';
+
+      this.resourceName =
+        reservation.resource_name?.trim() ||
+        state.resourceName ||
+        'Inactive resource';
+
+      this.resourceLocation =
+        reservation.resource_location?.trim() ||
+        'Location unavailable';
       this.resourceImage = getResourceImage(state.resourceType ?? '');
-      
+
       // Display times in the campus timezone.
       const start = new Date(reservation.start_time);
       const end = new Date(reservation.end_time);
