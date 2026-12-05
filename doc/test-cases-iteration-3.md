@@ -6,7 +6,7 @@
 | **Scope** | Two-step QR check-in (PR #10 + #14), spec v1.4 changes (PR #9), resource name in reservations (PR #17 + #18), retest of Issues #11, #12, #15, API tests carried over from Iteration 2, final regression |
 | **Tester** | Batuhan (QA / Test Engineer) |
 | **Build under test** | `main` `80ff5d6` (PRs #9, #10, #14, #16, #17, #18 merged; 4 Dec 2026) |
-| **Requirement sources** | Backend Technical Specification v1.4 Final; Security & Privacy Decision Report; `backend/docs/qr-preview-proposal.md`; Y2 v0.4, Y3 v0.3 |
+| **Requirement sources** | Backend Technical Specification v1.4 Final (v1.5 Final of 4 Dec documents the same code and does not change any expected result); Security & Privacy Decision Report; `backend/docs/qr-preview-proposal.md`; Y2 v0.4, Y3 v0.3 |
 | **Status** | Executed 4 Dec 2026, 22:10–23:15 (Study Room A/B closing time extended to 23:59 for the [D] tests and restored to 22:00 afterwards) |
 
 ## 1. How to run these tests
@@ -34,7 +34,7 @@ Student books **Study Room A** for today, start **T** a few minutes ahead, T–T
 | ID | Requirement | Title | Steps | Expected | Actual | Status |
 |---|---|---|---|---|---|---|
 | IT3-01 | R6, #15 | Too early | Before T: R-A token + Study Room A → **Verify Identity** | "Check-in is only available during the allowed check-in period." No preview shown | Before the booking's start: "Check-in is only available during the allowed check-in period."; no preview. Evidence: IT3-01.png | Pass |
-| IT3-02 | G19 | Wrong resource | R-A token + **Study Room B** | "QR code is not valid." | "QR code is not valid."; no preview. Evidence: IT3-02.png | Pass |
+| IT3-02 | G19 | Wrong resource | R-A token + **Study Room B** | "QR code is not valid." | Executed with `staff`'s token for reservation 16 (a **Study Room B** booking) + **Study Room A**: "QR code is not valid."; no preview. Evidence: IT3-02.png | Pass |
 | IT3-03 | G19 | Invalid token | Token `abc` + Study Room A | "QR code is not valid." – **identical** to IT3-02 (an attacker cannot tell the two apart) | "QR code is not valid." – same text as IT3-02. Evidence: IT3-03.png | Pass |
 | IT3-04 | BR-03, #15 | Own reservation | `staff2`'s own reservation 7 token (from Swagger as `staff2`) + Study Room B | "You cannot verify your own reservation." | Executed as `staff` (Demo Staff), who owns reservation 16 (Study Room B, 7 Dec 14:00–15:00); same rule (BR-03). "You cannot verify your own reservation." Evidence: IT3-04.png | Pass |
 | IT3-05 | FR-08, QR-12 | Preview shows the holder | After T: R-A token + Study Room A → Verify Identity | **Physical ID Check Required**: holder name "Demo Student", start and end time, **Cancel** and **Confirm Check-in** buttons. No e-mail or user ID | Preview for reservation 14: "Physical ID Check Required", "Demo Student", 2026-12-04 22:25 – 22:55, Cancel and Confirm Check-in, note "valid for up to 2 minutes". No e-mail or user ID. Evidence: IT3-05.png | Pass |
@@ -93,7 +93,7 @@ These were blocked by PR #9 or could only be run through the API. Use Swagger (`
 
 | ID | GitHub Issue | Found in | Summary | Severity / type | Status |
 |---|---|---|---|---|---|
-| DEF-02 | [#19](https://github.com/eceorenler/CampusCore-ssad_term_project/issues/19) | DEV-01 setup | Since PR #9, `docker compose up -d` (README "Run locally", step 1) also starts the API container on port 8000. A developer who then runs `uvicorn` locally, as the same README says, has two backends on port 8000; the health check returned "Internal Server Error". Workaround: `docker compose stop api` and `docker compose up -d db`. | Bug (documentation / setup) – Low | Open |
+| DEF-02 | [#19](https://github.com/eceorenler/CampusCore-ssad_term_project/issues/19) | DEV-01 setup | Since PR #9, `docker compose up -d` (README "Run locally", step 1) also starts the API container on port 8000. A developer who then runs `uvicorn` locally, as the same README says, has two backends on port 8000; the health check returned "Internal Server Error". Workaround: `docker compose stop api` and `docker compose up -d db`. | Bug (documentation / setup) – Low | Fixed in `75ec5a8` (README step 1 now `docker compose up -d db`); retested 5 Dec – Closed |
 
 ## 8. Execution summary
 
