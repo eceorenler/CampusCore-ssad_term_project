@@ -59,8 +59,8 @@ to match its origin and restart the backend server.
 Requirements: Python 3.11+, Docker (or a local PostgreSQL 16).
 
 ```bash
-# 1. Start PostgreSQL (also creates the campuscore_test database for pytest)
-docker compose up -d
+# 1. Start only PostgreSQL (also creates the campuscore_test database for pytest)
+docker compose up -d db
 
 # 2. Python environment
 python -m venv .venv
