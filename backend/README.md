@@ -1,9 +1,10 @@
 # CampusCore Backend
 
 Campus Resource Reservation and QR Check-in System, SWE307 term project.
-Implements the **CampusCore Backend Technical Specification v1.4** (see `docs/`; v1.4 status in `docs/spec-v1.4-implementation.md`).
+Implements the **CampusCore Backend Technical Specification v1.5** (`doc/architecture/`; API version 1.4.0).
+Status of the v1.4 changes: `docs/spec-v1.4-implementation.md`; agreed two-step QR design: `docs/qr-preview-proposal.md`.
 
-Stack: Python 3.11+ · FastAPI · PostgreSQL 16 · SQLAlchemy 2 · Alembic · Argon2id · AES-GCM
+Stack: Python 3.11+ · FastAPI · PostgreSQL 16 · SQLAlchemy 2 · Alembic · Argon2id · AES-GCM · Docker Compose
 
 ## Status
 
@@ -13,8 +14,8 @@ Stack: Python 3.11+ · FastAPI · PostgreSQL 16 · SQLAlchemy 2 · Alembic · Ar
 | 2 | Auth: login/logout/me, 8-hour sessions, CSRF, roles, login throttling | Done |
 | 3 | Resources, occupied intervals, availability preview | Done |
 | 4 | Reservation lifecycle, scheduled closures with automatic cancellation | Done |
-| 5 | QR re-display, staff check-in, no-show job | Done |
-| 6 | Developer tests (`tests/test_api.py`, `tests/test_schema.py`) | Written |
+| 5 | QR re-display, two-step staff check-in (preview, then confirm), no-show job | Done |
+| 6 | Developer tests (6 files, 68 tests) | 68 passed on the final build (see Tests) |
 
 ## Run with Docker (recommended on Windows)
 
@@ -100,11 +101,18 @@ against a database whose name does not end in `_test`. If your PostgreSQL contai
 docker compose exec db createdb -U campuscore campuscore_test
 ```
 
-`tests/test_api.py` covers the spec section 10 acceptance criteria with a fixed test clock: concurrent
-bookings (exactly one wins), touching bookings, 2-hour limit, inactive resource, opening hours, closures,
-privacy (404 for other users' bookings, no owner data in the calendar), check-in window boundaries,
-duplicate scans, self-verification, no-show job and check-in race, QR re-display, CSRF, logout, 8-hour
-expiry, ADMIN cannot book, usage counts, the admin user list and role changes.
+68 tests in 6 files, all passing on the final build (`main`):
+
+| File | Tests | Covers |
+| --- | --- | --- |
+| `test_api.py` | 28 | Spec section 10 acceptance criteria with a fixed test clock: concurrent bookings (exactly one wins), touching bookings, 2-hour limit, inactive resource, opening hours, closures, privacy, check-in window boundaries, duplicate scans, self-verification, no-show job, QR re-display, CSRF, logout, 8-hour expiry, ADMIN cannot book, usage counts, admin user list, role changes |
+| `test_schema.py` | 8 | Database constraints directly: GiST overlap guard, 120-minute limit, case-insensitive email, one check-in per reservation |
+| `test_spec_v14.py` | 9 | Spec v1.4 changes: ADMIN cancel 403, unknown fields 422, generic INVALID_QR, inactive availability 404, role before CSRF, promotion to ADMIN, API docs off in production |
+| `test_qr_preview.py` | 15 | Two-step QR check-in: no state change on preview, binding to the same STAFF / session / reservation, 2-minute expiry, replay, race with no-show |
+| `test_reservation_resource_info.py` | 5 | Resource name and location in reservation responses (issues #11, #12) |
+| `test_qr13_race.py` | 3 | QR-13 (QA): no-show job vs. concurrent check-in, exactly one final status |
+
+On Windows machines where local Python is blocked, run the same suite in Docker (see "Run with Docker").
 
 ## Endpoints (all under `/api/v1`)
 
@@ -119,7 +127,7 @@ expiry, ADMIN cannot book, usage counts, the admin user list and role changes.
 | POST | `/reservations` | STUDENT / STAFF, CSRF |
 | GET | `/reservations` | STUDENT / STAFF (own) |
 | GET | `/reservations/{id}` | Owner / ADMIN |
-| POST | `/reservations/{id}/cancel` | Owner, CSRF |
+| POST | `/reservations/{id}/cancel` | STUDENT / STAFF owner, CSRF (ADMIN: 403) |
 | GET | `/reservations/{id}/qr` | Owner |
 | POST | `/check-ins/preview` | STAFF, CSRF (step 1: holder name + confirmation token, no change) |
 | POST | `/check-ins/verify` | STAFF, CSRF (step 2: needs `confirmation_token` from the preview) |
@@ -178,13 +186,14 @@ app/
     auth/               login, logout, me, rate limiter
     resources/          catalogue, occupied, availability
     reservations/       create, list, detail, cancel, QR; rules.py = shared booking rules
-    check_ins/          staff QR verification
+    check_ins/          two-step staff check-in: preview.py, service.py (confirm), confirmation.py (token)
     admin/              resources, closures, reservations, usage, roles
   jobs/no_show.py       no-show worker (also: python -m app.jobs.no_show)
   scripts/seed.py       demo users and resources
 migrations/versions/    Alembic migrations (0001 = initial schema)
-tests/                  conftest.py (test DB, fake clock), test_api.py, test_schema.py
+tests/                  conftest.py (test DB, fake clock) and the 6 test files listed under Tests
 docker/                 init-test-db.sql
+Dockerfile              API image used by docker-compose.yml (service "api")
 ```
 
 ## Database rules enforced by PostgreSQL
