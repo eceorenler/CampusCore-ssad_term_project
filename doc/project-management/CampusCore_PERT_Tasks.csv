@@ -1,0 +1,58 @@
+ID,Owner,Task,Unit of estimate,O,M,P,TE (days),sigma (days),TE (hours),Predecessors,ES (day),EF (day),LS (day),LF (day),Slack (days),Critical
+BA-01,Tasneem,Requirements analysis,hours,4,6,9,1.03,0.139,6.17,-,0.0,1.03,14.0,15.03,14.0,No
+BA-02,Tasneem,Stakeholder analysis,hours,2,3,5,0.53,0.083,3.17,-,0.0,0.53,14.5,15.03,14.5,No
+BA-03,Tasneem,Use case diagram,hours,2,3,5,0.53,0.083,3.17,"BA-01, BA-02",1.03,1.56,15.03,15.56,14.0,No
+BA-04,Tasneem,Detailed use cases,hours,4,6,9,1.03,0.139,6.17,BA-03,1.56,2.58,15.56,16.58,14.0,No
+BA-05,Tasneem,User stories and acceptance criteria,hours,3,4,6,0.69,0.083,4.17,"BA-01, BA-02",1.03,1.72,16.58,17.28,15.56,No
+BA-06,Tasneem,Context DFD,hours,1,2,4,0.36,0.083,2.17,"BA-01, BA-02",1.03,1.39,15.67,16.03,14.64,No
+BA-07,Tasneem,Level 0 DFD,hours,3,4,7,0.72,0.111,4.33,BA-06,1.39,2.11,16.03,16.75,14.64,No
+BA-08,Tasneem,Level 1 DFD,hours,2,3,5,0.53,0.083,3.17,"BA-07, BA-04",2.58,3.11,16.75,17.28,14.17,No
+BA-09,Tasneem,Activity diagrams: reservation and cancellation,hours,2,3,5,0.53,0.083,3.17,BA-04,2.58,3.11,16.75,17.28,14.17,No
+BA-10,Tasneem,Activity diagrams: check-in and no-show,hours,3,4,6,0.69,0.083,4.17,"BA-04, BA-01",2.58,3.28,16.58,17.28,14.0,No
+BA-11,Tasneem,Decision tables and rule reduction,hours,2,3,5,0.53,0.083,3.17,"BA-01, BA-04",2.58,3.11,16.75,17.28,14.17,No
+BA-12,Tasneem,Final specification consistency review,hours,2,3,5,0.53,0.083,3.17,"BA-03, BA-04, BA-05, BA-06, BA-07, BA-08, BA-09, BA-10, BA-11",3.28,3.81,17.28,17.81,14.0,No
+A1,Orkun,System architecture,days,1,2,3,2.0,0.333,12.0,-,0.0,2.0,7.81,9.81,7.81,No
+A2,Orkun,Database design,days,1,2,3,2.0,0.333,12.0,A1,2.0,4.0,9.81,11.81,7.81,No
+A3,Orkun,API design,days,1,2,3,2.0,0.333,12.0,A2,4.0,6.0,11.81,13.81,7.81,No
+A4,Orkun,UML diagrams,days,3,4,5,4.0,0.333,24.0,"A1, A2, A3",6.0,10.0,13.81,17.81,7.81,No
+Y1,Yankı,Security requirements and threat analysis,days,1,2,3,2.0,0.333,12.0,-,0.0,2.0,11.17,13.17,11.17,No
+Y2,Yankı,Role-permission matrix,days,1,2,3,2.0,0.333,12.0,Y1,2.0,4.0,13.17,15.17,11.17,No
+Y3,Yankı,QR security analysis,days,1,2,3,2.0,0.333,12.0,"Y1, Y2",4.0,6.0,15.17,17.17,11.17,No
+Y4,Yankı,Privacy and KVKK research,days,2,3,4,3.0,0.333,18.0,-,0.0,3.0,13.25,16.25,13.25,No
+Y5,Yankı,Security and privacy write-up,days,1,1,2,1.17,0.167,7.0,"Y1, Y2, Y3, Y4",6.0,7.17,17.17,18.33,11.17,No
+B1,Sudem,Backend setup and database migrations,days,1,2,3,2.0,0.333,12.0,-,0.0,2.0,-0.0,2.0,0,Yes
+B2,Sudem,Authentication and authorization,days,1,2,4,2.17,0.5,13.0,B1,2.0,4.17,2.0,4.17,0.0,Yes
+B3,Sudem,Resource and availability APIs,days,1,2,3,2.0,0.333,12.0,B2,4.17,6.17,4.17,6.17,0.0,Yes
+B4,Sudem,"Reservation logic (create, cancel, conflicts, closures)",days,2,3,5,3.17,0.5,19.0,B3,6.17,9.33,6.17,9.33,0.0,Yes
+B5,Sudem,QR generation and check-in verification,days,1,2,3,2.0,0.333,12.0,B4,9.33,11.33,10.47,12.47,1.14,No
+B6,Sudem,No-show functionality,days,0.5,1,2,1.08,0.25,6.5,B4,9.33,10.42,14.67,15.75,5.33,No
+B7,Sudem,Administration APIs,days,0.5,1,2,1.08,0.25,6.5,"B3, B4",9.33,10.42,9.33,10.42,0.0,Yes
+B8,Sudem,Backend integration and bug fixing,days,2,3,5,3.17,0.5,19.0,"B5, B6, B7",11.33,14.5,15.75,18.92,4.42,No
+FE-01,Esma,Requirements/API and design review,hours,2,3,5,0.53,0.083,3.17,-,0.0,0.53,6.69,7.22,6.69,No
+FE-02,Esma,Wireframes and Figma refinement,hours,4,6,10,1.06,0.167,6.33,FE-01,0.53,1.58,17.86,18.92,17.33,No
+FE-03,Esma,"Angular setup, routing and shared layout",hours,3,5,8,0.86,0.139,5.17,FE-01,0.53,1.39,7.22,8.08,6.69,No
+FE-04,Esma,"Login, role-aware access and resource UI",hours,7,10,15,1.72,0.222,10.33,"FE-03, B3",6.17,7.89,8.08,9.81,1.92,No
+FE-05,Esma,"Booking, history and cancellation UI",hours,8,12,18,2.06,0.278,12.33,"FE-04, B4",9.33,11.39,9.81,11.86,0.47,No
+FE-06,Esma,QR display and staff verification UI,hours,6,9,14,1.56,0.222,9.33,"FE-03, B4",9.33,10.89,10.31,11.86,0.97,No
+FE-07,Esma,Admin management screens and forms,hours,9,14,21,2.39,0.333,14.33,"FE-03, B3",6.17,8.56,9.47,11.86,3.31,No
+FE-08,Esma,Frontend-backend integration and error states,hours,6,10,16,1.72,0.278,10.33,"FE-04, FE-05, FE-06, FE-07",11.39,13.11,11.86,13.58,0.47,No
+Q1,Batuhan,Test planning,days,1,2,3,2.0,0.333,12.0,-,0.0,2.0,5.25,7.25,5.25,No
+Q2,Batuhan,Test case design and test data,days,2,3,5,3.17,0.5,19.0,Q1,2.0,5.17,7.25,10.42,5.25,No
+Q4,Batuhan,Integration testing,days,2,3,5,3.17,0.5,19.0,"Q2, B7",10.42,13.58,10.42,13.58,0.0,Yes
+FE-09,Esma,"UI QA fixes, screenshots and handoff",hours,4,6,10,1.06,0.167,6.33,"FE-08, Q4",13.58,14.64,13.58,14.64,0.0,Yes
+Q3,Batuhan,Security write-up review,days,0.5,0.5,1,0.58,0.083,3.5,Y5,7.17,7.75,18.33,18.92,11.17,No
+Q5,Batuhan,Security testing,days,1,2,4,2.17,0.5,13.0,"Q2, B5",11.33,13.5,12.47,14.64,1.14,No
+Q6,Batuhan,Regression testing,days,1,1.5,3,1.67,0.333,10.0,"Q4, Q5, FE-09",14.64,16.31,14.64,16.31,0.0,Yes
+Q7,Batuhan,Test results documentation,days,1,1.5,2,1.5,0.167,9.0,Q6,16.31,17.81,16.31,17.81,0.0,Yes
+F1,Eda,Compare three solution approaches,hours,3,5,8,0.86,0.139,5.17,-,0.0,0.86,14.31,15.17,14.31,No
+F2,Eda,Weighted decision matrix and selection,hours,2,3,5,0.53,0.083,3.17,F1,0.86,1.39,15.17,15.69,14.31,No
+F3,Eda,Five-part feasibility analysis,hours,4,6,9,1.03,0.139,6.17,"F2, Y4",3.0,4.03,16.25,17.28,13.25,No
+E1,Ece,"Project planning, tracker and risk management",hours,8,11,18,1.94,0.278,11.67,-,0.0,1.94,13.75,15.69,13.75,No
+F4,Eda,Cost and benefit assumptions and table,hours,3,5,8,0.86,0.139,5.17,"F2, E1",1.94,2.81,15.69,16.56,13.75,No
+F5,Eda,"NPV, ROI and payback calculations",hours,3,4,7,0.72,0.111,4.33,F4,2.81,3.53,16.56,17.28,13.75,No
+F6,Eda,Finalize Sections 9-11 and cross-check,hours,2,3,5,0.53,0.083,3.17,"F3, F5",4.03,4.56,17.28,17.81,13.25,No
+E2,Ece,Integration of backend and frontend,hours,4,6,10,1.06,0.167,6.33,"B7, FE-08",13.11,14.17,17.86,18.92,4.75,No
+E3,Ece,Presentation slides and demo video,hours,6,9,14,1.56,0.222,9.33,FE-09,14.64,16.19,16.25,17.81,1.61,No
+E4,Ece,Role and contribution matrix and AI usage statement,hours,2,3,5,0.53,0.083,3.17,FE-09,14.64,15.17,17.28,17.81,2.64,No
+E5,Ece,"Report assembly, Executive Summary and final PDF",hours,2,5,7,0.81,0.139,4.83,"E3, E4, Q7, F6, A4, BA-12",17.81,18.61,17.81,18.61,0.0,Yes
+E6,Ece,Individual submission check,hours,1,2,2,0.31,0.028,1.83,E5,18.61,18.92,18.61,18.92,0.0,Yes
