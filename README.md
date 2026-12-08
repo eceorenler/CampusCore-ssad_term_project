@@ -9,7 +9,7 @@ Term project for **SWE307 – Software Systems Analysis and Design** (İstinye U
 | Member | Role |
 | --- | --- |
 | Ece Mina Örenler | Project Manager, integration |
-| Tasnim Albrahim | Business Analyst |
+| Tasnım Alıbrahım | Business Analyst |
 | Orkun Bayraktar | System Architect, API contract |
 | Esma Üstün | UX/UI Designer, Frontend Developer |
 | Yakup Yankı Aydın | Security and Privacy |
